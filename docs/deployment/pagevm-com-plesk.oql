@@ -1,0 +1,81 @@
+VERSION: 6
+SCENARIO 'pagevm.com Plesk 0.17.0-dev.4 publication verification'
+
+TASK Authoritative Cloudflare DNS apollo:
+  NAME 'Authoritative NS apollo.ns.cloudflare.com resolves pagevm.com A to 217.160.250.222'
+  PROBE shell 'dig +noall +answer @apollo.ns.cloudflare.com pagevm.com A'
+  EXPECT exit 0
+  EXPECT stdout_contains '217.160.250.222'
+
+TASK Authoritative Cloudflare DNS rita:
+  NAME 'Authoritative NS rita.ns.cloudflare.com resolves pagevm.com A to 217.160.250.222'
+  PROBE shell 'dig +noall +answer @rita.ns.cloudflare.com pagevm.com A'
+  EXPECT exit 0
+  EXPECT stdout_contains '217.160.250.222'
+
+TASK TLS certificate:
+  NAME 'TLS certificate on pagevm.com:443 is Let'\''s Encrypt and covers pagevm.com'
+  PROBE shell 'python3 -c "import json,socket,ssl; c=ssl.create_default_context(); s=c.wrap_socket(socket.create_connection((\"pagevm.com\",443),timeout=15),server_hostname=\"pagevm.com\"); cert=s.getpeercert(); print(json.dumps({\"issuer\":dict(x[0] for x in cert[\"issuer\"]),\"sans\":[v for k,v in cert[\"subjectAltName\"] if k==\"DNS\"],\"notAfter\":cert[\"notAfter\"]}))"'
+  EXPECT exit 0
+  EXPECT stdout_contains 'pagevm.com'
+  EXPECT stdout_contains 'Let'\''s Encrypt'
+
+TASK Root redirect:
+  NAME 'GET https://pagevm.com/ returns 302 to /local/'
+  PROBE shell 'curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/'
+  EXPECT exit 0
+  EXPECT stdout_matches '(?is)^HTTP/\S+ 302\b.*location:\s*(?:https://pagevm\.com)?/local/'
+
+TASK Local slash redirect:
+  NAME 'GET https://pagevm.com/local returns 308 to /local/'
+  PROBE shell 'curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/local'
+  EXPECT exit 0
+  EXPECT stdout_matches '(?is)^HTTP/\S+ 308\b.*location:\s*(?:https://pagevm\.com)?/local/'
+
+TASK Local index isolation headers:
+  NAME 'GET https://pagevm.com/local/ returns 200 with COOP, COEP, CORP, nosniff, DENY'
+  PROBE shell 'curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/local/'
+  EXPECT exit 0
+  EXPECT stdout_matches '(?ims)^HTTP/\S+ 200\b(?=.*^cross-origin-opener-policy:\s*same-origin)(?=.*^cross-origin-embedder-policy:\s*require-corp)(?=.*^cross-origin-resource-policy:\s*same-origin)(?=.*^x-content-type-options:\s*nosniff)(?=.*^x-frame-options:\s*DENY)'
+
+TASK ZetaOffice ready marker:
+  NAME 'GET https://pagevm.com/local/vendor/ready.json returns expected SHA-256'
+  PROBE shell 'curl -fsS --max-time 20 https://pagevm.com/local/vendor/ready.json'
+  EXPECT exit 0
+  EXPECT stdout_contains '5143e5354f470b87f86ba272bcfef857bd13e6f07b59666e48a7ccb89643cd77'
+
+TASK ZetaOffice soffice.wasm:
+  NAME 'HEAD https://pagevm.com/local/vendor/soffice.wasm returns 200 application/wasm 161667499 B'
+  PROBE shell 'curl -sSI --max-time 20 https://pagevm.com/local/vendor/soffice.wasm'
+  EXPECT exit 0
+  EXPECT stdout_matches '(?ims)^HTTP/\S+ 200\b(?=.*^content-type:\s*application/wasm)(?=.*^content-length:\s*161667499\b)'
+
+TASK ZetaOffice soffice.data:
+  NAME 'HEAD https://pagevm.com/local/vendor/soffice.data returns 200 99520604 B'
+  PROBE shell 'curl -sSI --max-time 20 https://pagevm.com/local/vendor/soffice.data'
+  EXPECT exit 0
+  EXPECT stdout_matches '(?ims)^HTTP/\S+ 200\b(?=.*^content-length:\s*99520604\b)'
+
+TASK Vosk PL archive raw gzip:
+  NAME 'HEAD https://pagevm.com/local/vendor/pl-0.22.tar.gz returns 200 application/gzip 53162934 B without Content-Encoding'
+  PROBE shell 'python3 -c "import urllib.request; r=urllib.request.urlopen(urllib.request.Request(\"https://pagevm.com/local/vendor/pl-0.22.tar.gz\",method=\"HEAD\"),timeout=20); hdrs={k.lower():v for k,v in r.headers.items()}; assert r.status==200 and \"content-encoding\" not in hdrs, hdrs; print(r.status, hdrs[\"content-type\"], hdrs[\"content-length\"], \"no-content-encoding\")"'
+  EXPECT exit 0
+  EXPECT stdout_contains '200 application/gzip 53162934 no-content-encoding'
+
+TASK Vosk JS runtime:
+  NAME 'HEAD https://pagevm.com/local/vendor/vosk.js returns 200 5804767 B'
+  PROBE shell 'curl -sSI --max-time 20 https://pagevm.com/local/vendor/vosk.js'
+  EXPECT exit 0
+  EXPECT stdout_matches '(?ims)^HTTP/\S+ 200\b(?=.*^content-length:\s*5804767\b)'
+
+TASK ONNX route model:
+  NAME 'HEAD https://pagevm.com/local/route.onnx returns 200 application/octet-stream'
+  PROBE shell 'curl -sSI --max-time 20 https://pagevm.com/local/route.onnx'
+  EXPECT exit 0
+  EXPECT stdout_matches '(?ims)^HTTP/\S+ 200\b(?=.*^content-type:\s*application/octet-stream)'
+
+TASK Hidden htaccess blocked:
+  NAME 'GET https://pagevm.com/.htaccess returns 404'
+  PROBE shell 'curl -sS -o /dev/null -w "%{http_code}\n" --max-time 20 https://pagevm.com/.htaccess'
+  EXPECT exit 0
+  EXPECT stdout_contains '404'

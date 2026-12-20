@@ -1,0 +1,161 @@
+{
+  "actor": {
+    "identity": "pa:308a7574cc30f71c96f3d6d4e5a8f7f8a185531361e4d4bc9841c09551ae8951",
+    "source": "personauth"
+  },
+  "digest": "sha256:d910d5c562581077d68653f8d1d26ed3b4e4975aaaacb329c3be91fd49deb96b",
+  "generatedAt": "2026-12-20T20:01:40Z",
+  "overallStatus": "completed",
+  "planSha256": "f127e20bffbbe6efe87a5f9858980ecf204a32f1761fd3df5d9168979e9f88da",
+  "runId": "run_oql-pagevm-com-plesk_4a9a587c",
+  "schema": "cotutorial.run-receipt/v1",
+  "signature": {
+    "alg": "hmac-sha256",
+    "keyId": "pa:308a7574cc30f71c96f3d6d4e5a8f7f8a185531361e4d4bc9841c09551ae8951",
+    "value": "9a871f1102f7d46002abe2521d4cc9484037359f0605eb9029fe3e685a9b4263"
+  },
+  "signatureNote": "signed with the stored PersonAuth session: evidence only, never approval",
+  "steps": [
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-1-authoritative-cloudflare-dns-apollo",
+      "kind": "read",
+      "message": "shell probe exited 0 (40 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-2-authoritative-cloudflare-dns-rita",
+      "kind": "read",
+      "message": "shell probe exited 0 (40 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-3-tls-certificate",
+      "kind": "read",
+      "message": "shell probe exited 0 (174 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-4-root-redirect",
+      "kind": "read",
+      "message": "shell probe exited 0 (125 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-5-local-slash-redirect",
+      "kind": "read",
+      "message": "shell probe exited 0 (125 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-6-local-index-isolation-headers",
+      "kind": "read",
+      "message": "shell probe exited 0 (443 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-7-zetaoffice-ready-marker",
+      "kind": "read",
+      "message": "shell probe exited 0 (79 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-8-zetaoffice-soffice-wasm",
+      "kind": "read",
+      "message": "shell probe exited 0 (443 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-9-zetaoffice-soffice-data",
+      "kind": "read",
+      "message": "shell probe exited 0 (450 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-10-vosk-pl-archive-raw-gzip",
+      "kind": "read",
+      "message": "shell probe exited 0 (50 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-11-vosk-js-runtime",
+      "kind": "read",
+      "message": "shell probe exited 0 (461 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-12-onnx-route-model",
+      "kind": "read",
+      "message": "shell probe exited 0 (446 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "machine",
+      "commands": null,
+      "id": "step-13-hidden-htaccess-blocked",
+      "kind": "read",
+      "message": "shell probe exited 0 (4 B stdout).",
+      "outcome": "passed",
+      "probe": "shell",
+      "probeStatus": null
+    },
+    {
+      "actor": "human",
+      "commands": null,
+      "id": "step-final-safety-review",
+      "kind": "manual",
+      "message": "Marked completed by operator.",
+      "outcome": "completed",
+      "probe": null,
+      "probeStatus": null
+    }
+  ],
+  "tutorialId": "oql-pagevm-com-plesk"
+}

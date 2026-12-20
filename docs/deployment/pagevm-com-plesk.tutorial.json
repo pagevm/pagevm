@@ -1,0 +1,500 @@
+{
+  "schema": "cotutorial.tutorial/v1",
+  "id": "oql-pagevm-com-plesk",
+  "title": "pagevm-com-plesk",
+  "summary": "Interaktywny przewodnik Co-Tutorial wygenerowany z OQL v6 (pagevm-com-plesk, 13 bloków).",
+  "generator": "oql-bridge",
+  "tags": [
+    "oql",
+    "v6",
+    "pagevm-com-plesk"
+  ],
+  "plan_hash": "f127e20bffbbe6efe87a5f9858980ecf204a32f1761fd3df5d9168979e9f88da",
+  "steps": [
+    {
+      "id": "step-1-authoritative-cloudflare-dns-apollo",
+      "title": "[TASK] Authoritative Cloudflare DNS apollo",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'dig +noall +answer @apollo.ns.cloudflare.com pagevm.com A' Oczekiwanie exit = 0 Oczekiwanie stdout_contains = '217.160.250.222'",
+      "depends_on": [],
+      "probe": {
+        "type": "shell",
+        "command": "dig +noall +answer @apollo.ns.cloudflare.com pagevm.com A",
+        "expect": {
+          "exit": 0,
+          "stdout_contains": "217.160.250.222"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-1-authoritative-cloudflare-dns-apollo",
+          "payload": {
+            "step_id": "step-1-authoritative-cloudflare-dns-apollo",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-2-authoritative-cloudflare-dns-rita",
+      "title": "[TASK] Authoritative Cloudflare DNS rita",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'dig +noall +answer @rita.ns.cloudflare.com pagevm.com A' Oczekiwanie exit = 0 Oczekiwanie stdout_contains = '217.160.250.222'",
+      "depends_on": [
+        "step-1-authoritative-cloudflare-dns-apollo"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "dig +noall +answer @rita.ns.cloudflare.com pagevm.com A",
+        "expect": {
+          "exit": 0,
+          "stdout_contains": "217.160.250.222"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-2-authoritative-cloudflare-dns-rita",
+          "payload": {
+            "step_id": "step-2-authoritative-cloudflare-dns-rita",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-3-tls-certificate",
+      "title": "[TASK] TLS certificate",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'python3 -c \"import json,socket,ssl; c=ssl.create_default_context(); s=c.wrap_socket(socket.create_connection((\\\"pagevm.com\\\",443),timeout=15),server_hostname=\\\"pagevm.com\\\"); cert=s.getpeercert(); print(json.dumps({\\\"issuer\\\":dict(x[0] for x in cert[\\\"issuer\\\"]),\\\"sans\\\":[v for k,v in cert[\\\"subjectAltName\\\"] if k==\\\"DNS\\\"],\\\"notAfter\\\":cert[\\\"notAfter\\\"]}))\"' Oczekiwanie exit = 0 Oczekiwanie stdout_contains = 'pagevm.com' Oczekiwanie stdout_contains = \"Let's Encrypt\"",
+      "depends_on": [
+        "step-2-authoritative-cloudflare-dns-rita"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "python3 -c \"import json,socket,ssl; c=ssl.create_default_context(); s=c.wrap_socket(socket.create_connection((\\\"pagevm.com\\\",443),timeout=15),server_hostname=\\\"pagevm.com\\\"); cert=s.getpeercert(); print(json.dumps({\\\"issuer\\\":dict(x[0] for x in cert[\\\"issuer\\\"]),\\\"sans\\\":[v for k,v in cert[\\\"subjectAltName\\\"] if k==\\\"DNS\\\"],\\\"notAfter\\\":cert[\\\"notAfter\\\"]}))\"",
+        "expect": {
+          "exit": 0,
+          "stdout_contains": "Let's Encrypt"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-3-tls-certificate",
+          "payload": {
+            "step_id": "step-3-tls-certificate",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-4-root-redirect",
+      "title": "[TASK] Root redirect",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/' Oczekiwanie exit = 0 Oczekiwanie stdout_matches = '(?is)^HTTP/\\\\S+ 302\\\\b.*location:\\\\s*(?:https://pagevm\\\\.com)?/local/'",
+      "depends_on": [
+        "step-3-tls-certificate"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/",
+        "expect": {
+          "exit": 0,
+          "stdout_matches": "(?is)^HTTP/\\S+ 302\\b.*location:\\s*(?:https://pagevm\\.com)?/local/"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-4-root-redirect",
+          "payload": {
+            "step_id": "step-4-root-redirect",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-5-local-slash-redirect",
+      "title": "[TASK] Local slash redirect",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/local' Oczekiwanie exit = 0 Oczekiwanie stdout_matches = '(?is)^HTTP/\\\\S+ 308\\\\b.*location:\\\\s*(?:https://pagevm\\\\.com)?/local/'",
+      "depends_on": [
+        "step-4-root-redirect"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/local",
+        "expect": {
+          "exit": 0,
+          "stdout_matches": "(?is)^HTTP/\\S+ 308\\b.*location:\\s*(?:https://pagevm\\.com)?/local/"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-5-local-slash-redirect",
+          "payload": {
+            "step_id": "step-5-local-slash-redirect",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-6-local-index-isolation-headers",
+      "title": "[TASK] Local index isolation headers",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/local/' Oczekiwanie exit = 0 Oczekiwanie stdout_matches = '(?ims)^HTTP/\\\\S+ 200\\\\b(?=.*^cross-origin-opener-policy:\\\\s*same-origin)(?=.*^cross-origin-embedder-policy:\\\\s*require-corp)(?=.*^cross-origin-resource-policy:\\\\s*same-origin)(?=.*^x-content-type-options:\\\\s*nosniff)(?=.*^x-frame-options:\\\\s*DENY)'",
+      "depends_on": [
+        "step-5-local-slash-redirect"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -sS -D - -o /dev/null --max-time 20 https://pagevm.com/local/",
+        "expect": {
+          "exit": 0,
+          "stdout_matches": "(?ims)^HTTP/\\S+ 200\\b(?=.*^cross-origin-opener-policy:\\s*same-origin)(?=.*^cross-origin-embedder-policy:\\s*require-corp)(?=.*^cross-origin-resource-policy:\\s*same-origin)(?=.*^x-content-type-options:\\s*nosniff)(?=.*^x-frame-options:\\s*DENY)"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-6-local-index-isolation-headers",
+          "payload": {
+            "step_id": "step-6-local-index-isolation-headers",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-7-zetaoffice-ready-marker",
+      "title": "[TASK] ZetaOffice ready marker",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -fsS --max-time 20 https://pagevm.com/local/vendor/ready.json' Oczekiwanie exit = 0 Oczekiwanie stdout_contains = '5143e5354f470b87f86ba272bcfef857bd13e6f07b59666e48a7ccb89643cd77'",
+      "depends_on": [
+        "step-6-local-index-isolation-headers"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -fsS --max-time 20 https://pagevm.com/local/vendor/ready.json",
+        "expect": {
+          "exit": 0,
+          "stdout_contains": "5143e5354f470b87f86ba272bcfef857bd13e6f07b59666e48a7ccb89643cd77"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-7-zetaoffice-ready-marker",
+          "payload": {
+            "step_id": "step-7-zetaoffice-ready-marker",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-8-zetaoffice-soffice-wasm",
+      "title": "[TASK] ZetaOffice soffice.wasm",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -sSI --max-time 20 https://pagevm.com/local/vendor/soffice.wasm' Oczekiwanie exit = 0 Oczekiwanie stdout_matches = '(?ims)^HTTP/\\\\S+ 200\\\\b(?=.*^content-type:\\\\s*application/wasm)(?=.*^content-length:\\\\s*161667499\\\\b)'",
+      "depends_on": [
+        "step-7-zetaoffice-ready-marker"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -sSI --max-time 20 https://pagevm.com/local/vendor/soffice.wasm",
+        "expect": {
+          "exit": 0,
+          "stdout_matches": "(?ims)^HTTP/\\S+ 200\\b(?=.*^content-type:\\s*application/wasm)(?=.*^content-length:\\s*161667499\\b)"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-8-zetaoffice-soffice-wasm",
+          "payload": {
+            "step_id": "step-8-zetaoffice-soffice-wasm",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-9-zetaoffice-soffice-data",
+      "title": "[TASK] ZetaOffice soffice.data",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -sSI --max-time 20 https://pagevm.com/local/vendor/soffice.data' Oczekiwanie exit = 0 Oczekiwanie stdout_matches = '(?ims)^HTTP/\\\\S+ 200\\\\b(?=.*^content-length:\\\\s*99520604\\\\b)'",
+      "depends_on": [
+        "step-8-zetaoffice-soffice-wasm"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -sSI --max-time 20 https://pagevm.com/local/vendor/soffice.data",
+        "expect": {
+          "exit": 0,
+          "stdout_matches": "(?ims)^HTTP/\\S+ 200\\b(?=.*^content-length:\\s*99520604\\b)"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-9-zetaoffice-soffice-data",
+          "payload": {
+            "step_id": "step-9-zetaoffice-soffice-data",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-10-vosk-pl-archive-raw-gzip",
+      "title": "[TASK] Vosk PL archive raw gzip",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'python3 -c \"import urllib.request; r=urllib.request.urlopen(urllib.request.Request(\\\"https://pagevm.com/local/vendor/pl-0.22.tar.gz\\\",method=\\\"HEAD\\\"),timeout=20); hdrs={k.lower():v for k,v in r.headers.items()}; assert r.status==200 and \\\"content-encoding\\\" not in hdrs, hdrs; print(r.status, hdrs[\\\"content-type\\\"], hdrs[\\\"content-length\\\"], \\\"no-content-encoding\\\")\"' Oczekiwanie exit = 0 Oczekiwanie stdout_contains = '200 application/gzip 53162934 no-content-encoding'",
+      "depends_on": [
+        "step-9-zetaoffice-soffice-data"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "python3 -c \"import urllib.request; r=urllib.request.urlopen(urllib.request.Request(\\\"https://pagevm.com/local/vendor/pl-0.22.tar.gz\\\",method=\\\"HEAD\\\"),timeout=20); hdrs={k.lower():v for k,v in r.headers.items()}; assert r.status==200 and \\\"content-encoding\\\" not in hdrs, hdrs; print(r.status, hdrs[\\\"content-type\\\"], hdrs[\\\"content-length\\\"], \\\"no-content-encoding\\\")\"",
+        "expect": {
+          "exit": 0,
+          "stdout_contains": "200 application/gzip 53162934 no-content-encoding"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-10-vosk-pl-archive-raw-gzip",
+          "payload": {
+            "step_id": "step-10-vosk-pl-archive-raw-gzip",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-11-vosk-js-runtime",
+      "title": "[TASK] Vosk JS runtime",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -sSI --max-time 20 https://pagevm.com/local/vendor/vosk.js' Oczekiwanie exit = 0 Oczekiwanie stdout_matches = '(?ims)^HTTP/\\\\S+ 200\\\\b(?=.*^content-length:\\\\s*5804767\\\\b)'",
+      "depends_on": [
+        "step-10-vosk-pl-archive-raw-gzip"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -sSI --max-time 20 https://pagevm.com/local/vendor/vosk.js",
+        "expect": {
+          "exit": 0,
+          "stdout_matches": "(?ims)^HTTP/\\S+ 200\\b(?=.*^content-length:\\s*5804767\\b)"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-11-vosk-js-runtime",
+          "payload": {
+            "step_id": "step-11-vosk-js-runtime",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-12-onnx-route-model",
+      "title": "[TASK] ONNX route model",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -sSI --max-time 20 https://pagevm.com/local/route.onnx' Oczekiwanie exit = 0 Oczekiwanie stdout_matches = '(?ims)^HTTP/\\\\S+ 200\\\\b(?=.*^content-type:\\\\s*application/octet-stream)'",
+      "depends_on": [
+        "step-11-vosk-js-runtime"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -sSI --max-time 20 https://pagevm.com/local/route.onnx",
+        "expect": {
+          "exit": 0,
+          "stdout_matches": "(?ims)^HTTP/\\S+ 200\\b(?=.*^content-type:\\s*application/octet-stream)"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-12-onnx-route-model",
+          "payload": {
+            "step_id": "step-12-onnx-route-model",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-13-hidden-htaccess-blocked",
+      "title": "[TASK] Hidden htaccess blocked",
+      "actor": "machine",
+      "kind": "read",
+      "description": "Weryfikacja maszynowa (PROBE shell): PROBE shell 'curl -sS -o /dev/null -w \"%{http_code}\\n\" --max-time 20 https://pagevm.com/.htaccess' Oczekiwanie exit = 0 Oczekiwanie stdout_contains = '404'",
+      "depends_on": [
+        "step-12-onnx-route-model"
+      ],
+      "probe": {
+        "type": "shell",
+        "command": "curl -sS -o /dev/null -w \"%{http_code}\\n\" --max-time 20 https://pagevm.com/.htaccess",
+        "expect": {
+          "exit": 0,
+          "stdout_contains": "404"
+        }
+      },
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": null,
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/oql/oql-scenario/step-13-hidden-htaccess-blocked",
+          "payload": {
+            "step_id": "step-13-hidden-htaccess-blocked",
+            "commands": []
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": []
+    },
+    {
+      "id": "step-final-safety-review",
+      "title": "Potwierdzenie stanu bezpiecznego i raportu",
+      "actor": "human",
+      "kind": "manual",
+      "description": "Zakończono 13 bloków OQL v6. Uwaga: zweryfikuj ręcznie wyłączenie pompy i zamknięcie zaworów po teście.",
+      "depends_on": [
+        "step-13-hidden-htaccess-blocked"
+      ],
+      "probe": null,
+      "bang_links": [],
+      "bang_commands": [],
+      "boundary_code": "final_safety_review",
+      "requires_grant": false,
+      "status": "pending",
+      "human_input": {},
+      "actions": [
+        {
+          "uri": "sensor://c2004/scenario/oql-scenario/safe-end",
+          "payload": {
+            "step_id": "step-final-safety-review"
+          }
+        }
+      ],
+      "triggers": [],
+      "sensors": [
+        {
+          "uri": "sensor://c2004/pump/state",
+          "description": "Post-scenario pump safe state"
+        }
+      ]
+    }
+  ]
+}
