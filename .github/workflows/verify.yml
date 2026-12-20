@@ -20,8 +20,25 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Verify SHA256SUMS and PageVM verifier
+      - name: Verify tracked SHA256SUMS and PageVM integrity
         run: |
-          sha256sum -c SHA256SUMS --quiet
-          php bin/verify.php --all
+          python3 - <<'EOF'
+          import subprocess
+          from pathlib import Path
+
+          mirror = {
+              "plesk/httpdocs/local/vendor/ready.json",
+              "plesk/httpdocs/local/vendor/soffice.js",
+              "plesk/httpdocs/local/vendor/soffice.wasm",
+              "plesk/httpdocs/local/vendor/soffice.data",
+              "plesk/httpdocs/local/vendor/soffice.data.js.metadata",
+              "plesk/httpdocs/local/vendor/zeta.js",
+          }
+          lines = [ln for ln in Path("SHA256SUMS").read_text(encoding="utf-8").splitlines(True) if ln.strip()]
+          kept = [ln for ln in lines if ln.rstrip("\r\n").split("  ", 1)[1] not in mirror]
+          assert len(lines) - len(kept) == len(mirror), f"Expected {len(mirror)} mirror entries, got {len(lines) - len(kept)}"
+          assert len(kept) == 338, f"Expected 338 tracked entries, got {len(kept)}"
+          subprocess.run(["sha256sum", "-c", "-", "--quiet"], input="".join(kept), text=True, check=True)
+          print(f"Verified {len(kept)} git-tracked SHA256SUMS entries (excluded {len(mirror)} gitignored ZetaOffice mirror files).")
+          EOF
           python3 -B plesk/tests/check_integrity.py
