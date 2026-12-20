@@ -9,13 +9,13 @@
   "ok": true,
   "browser": "157.0.8103.78",
   "storage_quota_mb": 10240.0,
-  "install_writer_ms": 378920.33,
-  "offline_writer_ms": 10115.09,
+  "install_writer_ms": 102850.84,
+  "offline_writer_ms": 8383.04,
   "demo_office": {
-    "ui_ms": 8510.01,
+    "ui_ms": 8643.03,
     "transcript": "komputer zapisz arkusz i przygotuj dokument koniec",
     "backend": "vosk-wasm-pl",
-    "speech_ms": 5312.85,
+    "speech_ms": 5203.97,
     "dsl": [
       "CALC ODS",
       "WRITER PDF"
@@ -25,13 +25,13 @@
     "checked_files": [
       {
         "name": "PageVM-calc.ods",
-        "bytes": 11970,
-        "sha256": "54916f93b758f2071303a0319fd6c047c0ddf22b7c49e276c3870d7dc38e9669"
+        "bytes": 11971,
+        "sha256": "d5847f8bc71ea90b6a30c7257a0b1d4e8216e8efb9301aad84f28423c756dda5"
       },
       {
         "name": "PageVM-writer.pdf",
         "bytes": 13423,
-        "sha256": "61d75a74ec5a602c23028aef2994f84766d01bd45f2cecd331b8ac8fc971090e"
+        "sha256": "8f8883688f77d553f966261142c585bbfd00f6c08783c16626729aef9a24401d"
       }
     ]
   },

@@ -178,8 +178,7 @@ def run_e2e(base_url: str, out_path: Path) -> dict:
         ctx.on(
             "console",
             lambda m: data["errors"].append(m.text[:250])
-            if m.type == "error"
-            and not any(tok in m.text for tok in ("QObject", "QRect(", "unsupported syscall: __syscall_mprotect"))
+            if m.type == "error" and "QObject" not in m.text
             else None,
         )
         return ctx
