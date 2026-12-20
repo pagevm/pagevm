@@ -5,6 +5,11 @@ var Module = {
   canvas,
   uno_scripts:['./zeta.js','./uno.js'],
   locateFile:path => new URL(path, location.href).href,
+  printErr:text => {
+    const msg = String(text ?? '');
+    if (msg.includes('QObject') || msg.includes('QRect(') || msg.includes('unsupported syscall: __syscall_mprotect')) return;
+    console.error(msg);
+  },
   onAbort:() => Office.fail('Silnik zatrzymał się. Sprawdź wolną pamięć i zgodność przeglądarki.')
 };
 const Office = (() => {
@@ -92,22 +97,53 @@ const Office = (() => {
         !window.caches || !crypto.subtle || !window.WebAssembly) {
       throw Error('Otwórz tę stronę przez HTTPS lub localhost w przeglądarce z obsługą Service Worker. Plik otwarty bezpośrednio z dysku nie obsługuje wymaganej izolacji.');
     }
-    const sw = navigator.serviceWorker;
-    let reg;
-    try {
-      reg = await sw.register('./sw.js', {scope:'./', updateViaCache:'none'});
-    } catch (e) {
-      reg = await sw.getRegistration(base);
-      if (reg?.scope !== base || reg?.active?.scriptURL !== base + 'sw.js') throw e;
+    if (navigator.storage?.estimate) {
+      try {
+        const est = await navigator.storage.estimate();
+        if (Number.isFinite(est?.quota) && (est.quota - (est.usage || 0)) < 512 * 1024 * 1024) {
+          throw Error('Za mało wolnego miejsca w pamięci witryny (< 512 MiB). Zwolnij miejsce na dysku i odśwież stronę.');
+        }
+      } catch (e) {
+        if (e?.message?.includes('Za mało wolnego miejsca')) throw e;
+      }
     }
-    const active = reg.active || reg.installing || reg.waiting;
-    if (!active) throw Error('Nie można zainstalować modułu offline.');
-    if (active.state !== 'activated') await new Promise((resolve, reject) => {
-      active.addEventListener('statechange', () => {
-        if (active.state === 'activated') resolve();
-        if (active.state === 'redundant') reject(Error('Instalacja offline nie powiodła się. Sprawdź pliki serwera.'));
+    const sw = navigator.serviceWorker;
+    let swFailure = '';
+    const onSwMessage = e => {
+      const d = e.data;
+      if (!d || typeof d !== 'object') return;
+      if (d.type === 'pagevm.install-failed' && d.message) {
+        swFailure = String(d.message);
+      } else if (d.type === 'pagevm.install-progress') {
+        const progress = ui('progress');
+        progress.hidden = false;
+        progress.max = Number(d.total) || 1;
+        progress.value = Math.max(0, (Number(d.step) || 1) - 1);
+        status('Instaluję ' + d.name + ' (' + d.step + '/' + d.total + ')…');
+      }
+    };
+    sw.addEventListener('message', onSwMessage);
+    try {
+      let reg;
+      try {
+        reg = await sw.register('./sw.js', {scope:'./', updateViaCache:'none'});
+      } catch (e) {
+        reg = await sw.getRegistration(base);
+        if (reg?.scope !== base || reg?.active?.scriptURL !== base + 'sw.js') throw e;
+      }
+      const active = reg.active || reg.installing || reg.waiting;
+      if (!active) throw Error('Nie można zainstalować modułu offline.');
+      if (active.state !== 'activated') await new Promise((resolve, reject) => {
+        active.addEventListener('statechange', () => {
+          if (active.state === 'activated') resolve();
+          if (active.state === 'redundant') {
+            setTimeout(() => reject(Error(swFailure || 'Instalacja offline nie powiodła się. Sprawdź pliki serwera.')), 50);
+          }
+        });
       });
-    });
+    } finally {
+      sw.removeEventListener('message', onSwMessage);
+    }
     if (sw.controller?.scriptURL !== base + 'sw.js' || !window.crossOriginIsolated) {
       if (params.get('coi') === '1') throw Error('Brak izolacji strony. Sprawdź ustawienia COOP, COEP, Service Worker i otwórz stronę w osobnej karcie.');
       params.set('coi', '1');

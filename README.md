@@ -1,4 +1,4 @@
-# PageVM Local + Plesk · 0.17.0-dev.4
+# PageVM Local + Plesk · 0.17.0
 
 Po rozpakowaniu przejdź do katalogu `pagevm` z folderami `bin`, `plesk`, `local` i `light`. Wybierz jeden z dwóch trybów. Oba obsługują wykonanie całego zlecenia bez zatwierdzania kolejnych planów w ramach uprawnień sesji.
 
@@ -34,7 +34,7 @@ Używaj zaufanych nagrań. Rozpoznawanie nie identyfikuje mówcy. Kto ma dostęp
 
 Sprawdź paczkę przez `php bin/verify.php --all`. Publicznym katalogiem dedykowanej domeny HTTPS jest wyłącznie `pagevm/plesk/httpdocs` wraz z plikiem `.htaccess`. Przy nginx zastosuj [instrukcję dla odpowiedniego trybu serwera](plesk/README.md). Nie publikuj całego archiwum. Weryfikator i serwer testowy działają bez PDO i SQLite.
 
-[Benchmark głosu i autonomii](light/bench/dev4/README.md) · [Model i DSL](light/slm/README.md) · [Wdrożenie Plesk](plesk/README.md) · [Komponenty](local/notices.txt)
+[Benchmark głosu i autonomii](light/bench/dev4/README.md) · [Model i DSL](light/slm/README.md) · [Wdrożenie Plesk](plesk/README.md) · [Komponenty](local/notices.txt) · [Dokumentacja](docs/README.md) · [Katalog błędów](errors/README.md)
 
 ## Pulpit z własnym Chromium, noVNC i natywnym LibreOffice
 

@@ -1,0 +1,27 @@
+name: Verify PageVM Integrity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: none
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify SHA256SUMS and PageVM verifier
+        run: |
+          sha256sum -c SHA256SUMS --quiet
+          php bin/verify.php --all
+          python3 -B plesk/tests/check_integrity.py

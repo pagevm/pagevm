@@ -2,7 +2,7 @@
 // Dedicated scope. Never serve studio, API, personal data or document requests.
 const BASE = self.registration.scope;
 const SHELL_PREFIX = 'pvm-zetaui:' + BASE;
-const SHELL = SHELL_PREFIX + ':17d4-02';
+const SHELL = SHELL_PREFIX + ':17d4-03';
 const ENGINE = 'pvm-zeta:' + BASE + ':9ebd9a487e849a24';
 const VOICE = new Map([
   ['vendor/vosk.js', 'sha256-KVBFFVJul09MsFPPCIEcTeX7KnQAfApalX21DqqNXQw='],
@@ -15,6 +15,13 @@ const UI = new Set([...VOICE.keys(), 'autonomy.mjs', 'session.mjs', 'speech.mjs'
   'ort-wasm-simd-threaded.wasm','ort-wasm-simd-threaded.mjs','ORT-LICENSE.txt','ORT-NOTICES.txt','index.html', 'app.css', 'app.js', 'uno.js', 'assets.json', 'notices.txt', 'manifest.webmanifest','mark.svg']);
 const FILES = new Set(['soffice.wasm', 'soffice.js', 'soffice.data', 'soffice.data.js.metadata', 'zeta.js']);
 
+async function notify(payload) {
+  const windows = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+  for (const client of windows) {
+    if (client.url.startsWith(BASE)) client.postMessage(payload);
+  }
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL);
@@ -22,8 +29,12 @@ self.addEventListener('install', event => {
     // Keep peak blob storage low in persistent Chromium profiles. A fresh
     // cache namespace activates only after the last resource is verified.
     const options={cache:'reload',credentials:'omit',redirect:'error'};
+    const total=large.size+1;
+    let step=0;
     try {
       for(const [name,expected] of large){
+        step++;
+        await notify({type:'pagevm.install-progress',step,total,name});
         const url=BASE+name;
         const response=await fetch(url,options);
         if(!response.ok)throw Error(name);
@@ -33,14 +44,16 @@ self.addEventListener('install', event => {
         const type=response.headers.get('Content-Type')||'application/octet-stream';
         await cache.put(url,new Response(bytes,{headers:{'Content-Type':type}}));
       }
+      step++;
+      await notify({type:'pagevm.install-progress',step,total,name:'składniki interfejsu'});
       const requests=[...UI].filter(name=>!large.has(name)).map(name=>new Request(BASE+name,options));
       await cache.addAll(requests);
     } catch (cause) {
-      const message='Brak lub błąd plików PageVM Local. Sprawdź Vosk, nagrania i wolne miejsce w pamięci witryny.';
-      const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-      for (const client of windows) {
-        if (client.url.startsWith(BASE)) client.postMessage({type:'pagevm.install-failed',message});
-      }
+      const detail = cause?.message ? ' (' + cause.message + ')' : '';
+      const message = cause?.name === 'QuotaExceededError'
+        ? 'Brak wolnego miejsca w pamięci witryny (QuotaExceededError). Zwolnij miejsce na dysku i spróbuj ponownie.'
+        : 'Brak lub błąd plików PageVM Local' + detail + '. Sprawdź Vosk, nagrania i wolne miejsce w pamięci witryny.';
+      await notify({type:'pagevm.install-failed',message});
       throw new Error(message,{cause});
     }
   })());
