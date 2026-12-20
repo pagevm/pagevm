@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PageVM • Pracownia</title><style>/*CSS*/</style></head>
+<body>
+<header><div class="brand"><b>P</b>PageVM <small>Light</small></div><div class="status"><i></i><span id="mode"></span></div>
+<button id="back" hidden>← Pracownia</button><button id="systems">Połączenia</button><button id="catalog" class="dark">＋ Aplikacje</button></header>
+<main><div class="top"><div><div class="over">MOJA PRACOWNIA</div><h1 id="title">Budżet projektu</h1></div>
+<div class="tools"><button id="load">↑ Importuj</button><button id="save">↓ Eksportuj</button></div></div>
+<input type="file" id="file" hidden accept=".html,.htm,.txt,.csv,.markdown,.md,.json">
+<nav id="tabs" aria-label="Aplikacje"></nav>
+<div class="layout"><section id="surface" class="card"></section><aside class="card" id="side">
+<div class="section"><span class="over">AUTOMATYZACJA</span><h2>Raport z wydatków</h2>
+<p>Zsumuj kwoty, narysuj wykres i zapisz wynik w notatniku.</p>
+<ol id="stepper"></ol><button id="demo" class="primary">▷ &nbsp; Uruchom raport</button></div>
+<div class="section"><div class="spread"><b>Ostatnie działania</b><button class="link" id="history">JSON ↓</button></div><div id="events"></div></div>
+</aside></div>
+<div class="compose"><div id="answer" aria-live="polite"></div><form id="command">
+<button type="button" class="mic" id="mic" aria-label="Polecenie głosowe" title="Polecenie głosowe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v4M8 23h8"/></svg></button>
+<input id="text" aria-label="Polecenie" autocomplete="off" placeholder="Wpisz polecenie, np. „otwórz wykres”">
+<button type="button" id="voice" aria-pressed="false">Głos wył.</button><button class="primary" type="submit" title="Wykonaj" aria-label="Wykonaj">↑</button></form>
+<div class="hint"><span id="persistence"></span><button class="link" id="help">Lista poleceń</button></div></div>
+</main><dialog id="dialog"><div class="spread"><h2 id="modalTitle"></h2><button id="close" aria-label="Zamknij">×</button></div><div id="modal"></div></dialog>
+<script>'use strict';const conf=/*CONFIG*/;
+/*ENGINE*/
+/*APP*/
+</script></body></html>

@@ -1,0 +1,138 @@
+{
+  "schema": "pagevm.task/1",
+  "job": "pagevm-20261220-141309-f03ba996",
+  "status": "ok",
+  "stage": "done",
+  "count": 3,
+  "amountCents": 45000,
+  "finished": [
+    "voice",
+    "pty",
+    "web",
+    "uno",
+    "tts"
+  ],
+  "steps": {
+    "voice": {
+      "ms": 29791.99,
+      "result": {
+        "command": "uruchom raport",
+        "engine": "Vosk",
+        "demo": true
+      }
+    },
+    "pty": {
+      "ms": 7156.79,
+      "result": {
+        "ok": true,
+        "total": 45000,
+        "amountCents": 45000,
+        "rows": 3,
+        "tty": true,
+        "actions": [
+          "1",
+          "2",
+          "q"
+        ],
+        "trace": "terminal.txt",
+        "elapsed_ms": 7123.629
+      }
+    },
+    "web": {
+      "ms": 158522.2,
+      "result": {
+        "ok": true,
+        "amountCents": 45000,
+        "total": 45000,
+        "ocrCents": 45000,
+        "rows": 3,
+        "chartBars": 3,
+        "chromium": "156.0.8078.79",
+        "chromiumSandboxRequested": true,
+        "visible": true,
+        "pageErrors": 0,
+        "blockedRequests": 0,
+        "image": "total.png",
+        "ocrEngine": "Tesseract eng",
+        "imageSHA256": "593dcb8cad44007bda27551f3ceb8d20c702e93b366e91c194c1d8a57e1c5bd3",
+        "ocrSecondPass": false,
+        "launch_ready_ms": 102305.74,
+        "ocr_ms": 3669.925,
+        "elapsed_ms": 158501.366
+      }
+    },
+    "uno": {
+      "ms": 52898.91,
+      "result": {
+        "ok": true,
+        "engine": "LibreOffice UNO",
+        "amountCents": 45000,
+        "formula": "=SUM(B2:B4)",
+        "calcReadBack": true,
+        "writerReadBack": true,
+        "pdfHeader": true,
+        "visibleRequested": true,
+        "rows": 3,
+        "transport": "pipe",
+        "files": [
+          "ledger.ods",
+          "report.odt",
+          "report.pdf"
+        ],
+        "elapsedMs": 52855.4
+      }
+    },
+    "tts": {
+      "ms": 359.9,
+      "result": {
+        "engine": "espeak-ng",
+        "lang": "pl",
+        "file": "result.wav",
+        "sample_rate": 22050,
+        "frames": 92093,
+        "seconds": 4.177,
+        "peak": 25500,
+        "bytes": 184230,
+        "sha256": "a53416cad2804d5e8b64572ad531471ecc97bf9e6de71af8135d9469ad549f08"
+      }
+    }
+  },
+  "files": {
+    "terminal.txt": {
+      "bytes": 301,
+      "sha256": "29973b1cef6d3feae68541615ecfce36b6f972d6c765dac912696ab4336e8090"
+    },
+    "total.png": {
+      "bytes": 1420,
+      "sha256": "593dcb8cad44007bda27551f3ceb8d20c702e93b366e91c194c1d8a57e1c5bd3"
+    },
+    "ledger.ods": {
+      "bytes": 11593,
+      "sha256": "7f574920c4254ecf6e41d4e98dcf73adc2bcd4b23dd83561b01899cadb7fc846"
+    },
+    "report.odt": {
+      "bytes": 11837,
+      "sha256": "1dd5d0f2cb0f6cd0bb92e3ddb635c614e5f45c7f0310f5ff7be97269d6ee3282"
+    },
+    "report.pdf": {
+      "bytes": 19257,
+      "sha256": "71929f426f1aa7e06a22f6e2893dd13b5dc4c125b7700ec295838e7d36b01261"
+    },
+    "result.wav": {
+      "bytes": 184230,
+      "sha256": "a53416cad2804d5e8b64572ad531471ecc97bf9e6de71af8135d9469ad549f08"
+    }
+  },
+  "engine": "local",
+  "currency": "PLN",
+  "workflow": "report",
+  "source": "sample",
+  "ms": 249823.86,
+  "usage": {
+    "samples": 217,
+    "MiB_max": 738.57,
+    "MiB_mean": 653.65,
+    "cpu_one_core_pct": 159.11,
+    "scope": "desktop container only, sampled every second"
+  }
+}

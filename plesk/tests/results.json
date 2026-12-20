@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-20",
+  "version": "0.17.0-dev.4",
+  "scope": "Standalone development servers on Linux x86_64, HTTP loopback. Both configurations include Vosk JS and Polish speech model. No commercial Plesk panel or TLS. No microphone. ONNX planning uses Chromium without editor on static page notices.txt, measured once per server. The separate offline test uses a real service worker.",
+  "server_tests": {
+    "nginx 1.26.3": {
+      "with_local_office": {
+        "ok": true,
+        "http_checks": 56,
+        "public_files": 28
+      },
+      "without_local_office": {
+        "ok": true,
+        "http_checks": 50,
+        "public_files": 28
+      },
+      "onnx_browser": {
+        "browser": "158.0.8127.0",
+        "ok": true,
+        "scope": "HTTP deployment, localhost only, ONNX planning and verification, no office",
+        "model": "PageVM-DSL-RNN-1",
+        "modelSHA256": "4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee",
+        "dsl": [
+          "CALC ODS",
+          "WRITER PDF"
+        ],
+        "amountCents": 34,
+        "planningMs": 656.85,
+        "initMs": 634.25,
+        "changedRowsRejected": true
+      }
+    },
+    "Apache 2.4.71": {
+      "with_local_office": {
+        "ok": true,
+        "http_checks": 56,
+        "public_files": 28
+      },
+      "without_local_office": {
+        "ok": true,
+        "http_checks": 50,
+        "public_files": 28
+      },
+      "onnx_browser": {
+        "browser": "158.0.8127.0",
+        "ok": true,
+        "scope": "HTTP deployment, localhost only, ONNX planning and verification, no office",
+        "model": "PageVM-DSL-RNN-1",
+        "modelSHA256": "4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee",
+        "dsl": [
+          "CALC ODS",
+          "WRITER PDF"
+        ],
+        "amountCents": 34,
+        "planningMs": 163.7,
+        "initMs": 155.36,
+        "changedRowsRejected": true
+      }
+    },
+    "PHP CLI 8.4.28 -n": {
+      "with_local_office": {
+        "ok": true,
+        "http_checks": 56,
+        "public_files": 28
+      },
+      "without_local_office": {
+        "ok": true,
+        "http_checks": 50,
+        "public_files": 28
+      },
+      "onnx_browser": {
+        "browser": "158.0.8127.0",
+        "ok": true,
+        "scope": "HTTP deployment, localhost only, ONNX planning and verification, no office",
+        "model": "PageVM-DSL-RNN-1",
+        "modelSHA256": "4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee",
+        "dsl": [
+          "CALC ODS",
+          "WRITER PDF"
+        ],
+        "amountCents": 34,
+        "planningMs": 473.55,
+        "initMs": 466.25,
+        "changedRowsRejected": true
+      }
+    }
+  },
+  "http_checks": 318,
+  "cli_integrity": {
+    "ok": true,
+    "checks": [
+      "initial",
+      "missing",
+      "changed",
+      "foreign",
+      "incomplete_mirror",
+      "missing_vosk.js",
+      "changed_vosk.js",
+      "missing_pl-0.22.tar.gz",
+      "changed_pl-0.22.tar.gz",
+      "missing_grammar.json",
+      "changed_grammar.json",
+      "missing_demo-deny.wav",
+      "changed_demo-deny.wav",
+      "speech_outside_manifest",
+      "missing_hidden_file",
+      "manifest_duplicate",
+      "restored"
+    ]
+  },
+  "offline_speech_assets": {
+    "browser": "158.0.8127.0",
+    "ok": true,
+    "offline": true,
+    "server_stopped": true,
+    "corrupt_model_refused": true,
+    "worker_fetches": 11,
+    "asset_bytes": 59546019
+  },
+  "python_voice_fallback": {
+    "bundled": true,
+    "custom_office": true
+  }
+}

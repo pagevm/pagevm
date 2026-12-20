@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "samples": [
+    {
+      "dsl": [
+        "AUDIT OCR"
+      ],
+      "workflow": "audit",
+      "count": 5,
+      "amountCents": 140000,
+      "ms": 429901.56,
+      "usage": {
+        "samples": 317,
+        "MiB_max": 606.79,
+        "MiB_mean": 568.9,
+        "cpu_one_core_pct": 179.88,
+        "scope": "desktop container only, sampled every second"
+      },
+      "verified": true
+    },
+    {
+      "dsl": [
+        "TOTAL SHOW"
+      ],
+      "workflow": "total",
+      "count": 5,
+      "amountCents": 140000,
+      "ms": 16045.75,
+      "usage": {
+        "samples": 15,
+        "MiB_max": 451.98,
+        "MiB_mean": 447.49,
+        "cpu_one_core_pct": 174.8,
+        "scope": "desktop container only, sampled every second"
+      },
+      "verified": true
+    },
+    {
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "workflow": "documents",
+      "count": 5,
+      "amountCents": 140000,
+      "ms": 182207.52,
+      "usage": {
+        "samples": 159,
+        "MiB_max": 606.84,
+        "MiB_mean": 533.76,
+        "cpu_one_core_pct": 163.52,
+        "scope": "desktop container only, sampled every second"
+      },
+      "verified": true
+    }
+  ]
+}

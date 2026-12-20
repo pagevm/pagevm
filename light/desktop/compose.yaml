@@ -1,0 +1,92 @@
+name: pagevm-light
+services:
+  desktop:
+    image: pagevm-light:0.17.0-dev.4-${PAGEVM_OFFICE:-0}-${PAGEVM_AUTO:-0}
+    build:
+      context: .
+      args:
+        AUTOMATION: "${PAGEVM_AUTO:-0}"
+        OFFICE: "${PAGEVM_OFFICE:-0}"
+    init: true
+    command: ["python3", "-u", "-B", "/app/light/desktop/server.py"]
+    user: "10001:10001"
+    working_dir: /app
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./seccomp-chromium.json
+    pids_limit: 480
+    mem_limit: ${PAGEVM_MEMORY:-3g}
+    shm_size: 512m
+    environment:
+      PAGEVM_AUTO: "${PAGEVM_AUTO:-0}"
+      PAGEVM_WEB_VISIBLE: "1"
+      PAGEVM_TIMEOUT_MS: "${PAGEVM_TIMEOUT_MS:-360000}"
+      PAGEVM_UNO_TIMEOUT: "${PAGEVM_UNO_TIMEOUT:-360}"
+      PAGEVM_UNO_VISIBLE: "1"
+      PAGEVM_UNO_DISPLAY: ":99"
+      PAGEVM_CHROMIUM: /usr/lib/chromium/chromium
+      PAGEVM_VOSK_MODEL: /opt/model
+      PAGEVM_VOSK_LIB: /opt/auto/vosk/libvosk.so
+      OPENBLAS_NUM_THREADS: "1"
+      DISPLAY: ":99"
+      HOME: /home/pagevm
+      PAGEVM_STATE_DIR: /home/pagevm/Stan
+      PAGEVM_HOME: /home/pagevm/Stan
+      PAGEVM_OFFICE: "${PAGEVM_OFFICE:-0}"
+      PAGEVM_INTERNET: "${PAGEVM_INTERNET:-1}"
+      LANG: C.UTF-8
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONPATH: /app/desktop:/opt/auto
+      PAGEVM_PORT: "${PAGEVM_PORT:-6083}"
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=512m,mode=1777
+      - /var/lib/xkb:rw,nosuid,nodev,size=16m,mode=1777
+    volumes:
+      - workspace:/home/pagevm
+      - ../../desktop/office/tekst.odt:/app/demo/tekst.odt:ro,Z
+      - ../../desktop/office/arkusz.ods:/app/demo/arkusz.ods:ro,Z
+      - ../../desktop/vendor/novnc:/app/desktop/vendor/novnc:ro,Z
+      - ../../desktop/bridge.py:/app/desktop/bridge.py:ro,Z
+      - ..:/app/light:ro,z
+      - ../../local:/app/local:ro,z
+      - ../../PageVM.html:/app/PageVM.html:ro,z
+    networks: [local]
+    healthcheck:
+      test: ["CMD", "python3", "-B", "/app/light/desktop/health.py"]
+      interval: 20s
+      timeout: 60s
+      retries: 5
+      start_period: 300s
+    stop_grace_period: 45s
+  gateway:
+    image: pagevm-light:0.17.0-dev.4-${PAGEVM_OFFICE:-0}-${PAGEVM_AUTO:-0}
+    pull_policy: never
+    init: true
+    command: ["python3", "-B", "/gateway.py"]
+    user: "10001:10001"
+    depends_on:
+      desktop:
+        condition: service_started
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 64
+    mem_limit: 96m
+    networks: [local, edge]
+    environment:
+      PAGEVM_INTERNET: "${PAGEVM_INTERNET:-1}"
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./gateway.py:/gateway.py:ro,z
+      - ./netproxy.py:/netproxy.py:ro,z
+      - ./load.py:/load.py:ro,z
+    ports:
+      - "127.0.0.1:${PAGEVM_PORT:-6083}:6083"
+networks:
+  edge: {}
+  local:
+    internal: true
+volumes:
+  workspace: {}

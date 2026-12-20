@@ -1,0 +1,66 @@
+{
+  "version": "158.0.8127.0",
+  "os": "Linux x86_64",
+  "method": "file://, offline, headless, Chromium already open. One warm-up excluded. Same page reloaded with cleared localStorage. Times within the renderer. 2x rAF is a frame proxy only. No audio.",
+  "bytes": 42202,
+  "sha256": "1d06c6b72d48fc7fd172be26b8c65cf69edc19c44186a47bdc9eebbca3f4561f",
+  "app_ready": {
+    "samples_ms": [
+      57.9,
+      29.5,
+      24.6,
+      22.6,
+      132.6,
+      52.6,
+      48.8,
+      29.1,
+      42.1,
+      37.2,
+      50.5
+    ],
+    "median_ms": 42.1,
+    "p95_nearest_rank_ms": 132.6
+  },
+  "demo_dom": {
+    "samples_ms": [
+      7.3,
+      2.7,
+      2.2,
+      2.5,
+      2.6,
+      3.5,
+      3.6,
+      2.7,
+      2.7,
+      4.7,
+      2.6
+    ],
+    "median_ms": 2.7,
+    "p95_nearest_rank_ms": 7.3
+  },
+  "demo_two_frames": {
+    "samples_ms": [
+      36.3,
+      34.6,
+      28.1,
+      40,
+      21.8,
+      30.2,
+      23.1,
+      33.9,
+      33.9,
+      39.9,
+      32.8
+    ],
+    "median_ms": 33.9,
+    "p95_nearest_rank_ms": 40
+  },
+  "network_requests": 0,
+  "page_errors": [],
+  "stubbed_voice": {
+    "localChoice": true,
+    "confirmation": true,
+    "summaryMatches": true,
+    "real_audio": false
+  }
+}

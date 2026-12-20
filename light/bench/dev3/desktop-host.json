@@ -1,0 +1,72 @@
+{
+  "context": "host loopback kiosk, no Docker",
+  "ok": true,
+  "browser": "158.0.8127.0",
+  "samples": [
+    {
+      "workflow": "total",
+      "command": "Podlicz kwoty",
+      "finished": [
+        "pty",
+        "tts"
+      ],
+      "ms": 95.86,
+      "dsl": [
+        "TOTAL SHOW"
+      ],
+      "file_count": 2,
+      "plan_ms": 756.9,
+      "amountCents": 81400
+    },
+    {
+      "workflow": "documents",
+      "command": "Zapisz arkusz ODS, potem utwórz dokument PDF",
+      "finished": [
+        "pty",
+        "uno",
+        "tts"
+      ],
+      "ms": 1474.29,
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "file_count": 5,
+      "plan_ms": 1.4,
+      "amountCents": 81400
+    },
+    {
+      "workflow": "audit",
+      "command": "Sprawdź sumę przez OCR",
+      "finished": [
+        "pty",
+        "web",
+        "tts"
+      ],
+      "ms": 1404.85,
+      "dsl": [
+        "AUDIT OCR"
+      ],
+      "file_count": 3,
+      "plan_ms": 6.1,
+      "amountCents": 81400
+    },
+    {
+      "workflow": "report",
+      "command": "Przygotuj pełny raport",
+      "finished": [
+        "pty",
+        "web",
+        "uno",
+        "tts"
+      ],
+      "ms": 2582.92,
+      "dsl": [
+        "REPORT PACK"
+      ],
+      "file_count": 6,
+      "plan_ms": 0.8,
+      "amountCents": 81400
+    }
+  ]
+}

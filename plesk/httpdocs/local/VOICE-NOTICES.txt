@@ -1,0 +1,53 @@
+PageVM Voice — pliki zewnętrzne
+
+vosk.js
+  vosk-browser 0.0.8, Ciaran O’Reilly, Apache License 2.0
+  https://github.com/ccoreilly/vosk-browser
+  https://registry.npmjs.org/vosk-browser/-/vosk-browser-0.0.8.tgz
+  Plik package/dist/vosk.js bez zmian, z osadzonym silnikiem Vosk w WebAssembly.
+  https://github.com/alphacep/vosk-api
+  SHA-256 29504515526e974f4cb053cf08811c4de5fb2a74007c0a5a957db50eaa8d5d0c
+  W pliku oryginalnym pozostają atrybucje i informacje o licencjach części składowych.
+  Pakiet zawiera bibliotekę uuid 9.0.0 (MIT, tekst poniżej).
+
+pl-0.22.tar.gz
+  vosk-model-small-pl-0.22, Alpha Cephei, Apache License 2.0
+  https://alphacephei.com/vosk/models
+  https://alphacephei.com/vosk/models/vosk-model-small-pl-0.22.zip
+  Zmieniono format archiwum ZIP na tar.gz oraz nazwę katalogu głównego na model/.
+  Zawartość plików modelu bez zmian. SHA-256 oryginalnego ZIP:
+  c4cd16498ea544f446f9e9a55cbd602b71cfe5a2b6f2b0834d81e1b6fce15f0d
+  SHA-256 dołączonego tar.gz (przy przepakowaniu może zmienić się znacznik czasu):
+  a958ed91c8aed2086300a9706ae5d2f9746d1329f5b84119217369301e7dc6fc
+
+Treść Apache License 2.0 w licenses/Apache-2.0.
+Blueimp MD5 (Sebastian Tschan), MIT, pełny tekst poniżej.
+The MIT License (MIT)
+
+Copyright (c) 2010-2020 Robert Kieffer and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+MIT License
+
+Copyright © 2011 Sebastian Tschan, https://blueimp.net
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

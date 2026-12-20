@@ -1,0 +1,33 @@
+# Dedicated document root. This directory must never contain user uploads.
+Options -Indexes -MultiViews
+DirectoryIndex index.php index.html
+RewriteEngine On
+RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [END]
+RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+RewriteRule ^ - [F,END]
+RewriteRule ^(?:index\.php)?$ /local/ [R=302,END,QSD]
+RewriteRule ^local$ /local/ [R=308,END]
+RewriteRule ^local/$ local/index.html [END]
+RewriteRule \.(?:php[0-9]*|phtml|phar)\. - [R=404,END,NC]
+RewriteRule ^local/(?:[A-Za-z0-9_-][A-Za-z0-9._-]*\.(?:js|css|html|txt|svg|json|webmanifest|onnx|mjs|wasm|wav)|vendor/(?:ready\.json|soffice\.(?:js|wasm|data|data\.js\.metadata)|zeta\.js|vosk\.js|pl-0\.22\.tar\.gz))$ - [END]
+RewriteRule ^ - [R=404,END]
+AddType application/wasm .wasm
+AddType audio/wav .wav
+# Vosk expects a gzip file, not an already decoded tar stream.
+RemoveEncoding .gz
+AddType application/gzip .gz
+AddType application/javascript .mjs .js
+AddType application/octet-stream .onnx .data
+AddType application/json .metadata .json
+AddType application/manifest+json .webmanifest
+AddType text/css .css
+AddType text/html .html
+AddType text/plain .txt
+AddType image/svg+xml .svg
+Header always set Cross-Origin-Opener-Policy "same-origin"
+Header always set Cross-Origin-Embedder-Policy "require-corp"
+Header always set Cross-Origin-Resource-Policy "same-origin"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "no-referrer"
+Header always set Cache-Control "no-cache"

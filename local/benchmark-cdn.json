@@ -1,0 +1,53 @@
+{
+  "browser": "158.0.8127.0",
+  "os": "Linux x86_64",
+  "size_bytes": 262304353,
+  "mirror": false,
+  "phases": [
+    {
+      "app": "cache",
+      "server_stopped": false,
+      "offline": false,
+      "from_service_worker": false,
+      "same_engine_switch": false,
+      "ready_seconds": 12.272
+    },
+    {
+      "app": "writer",
+      "server_stopped": true,
+      "offline": true,
+      "from_service_worker": true,
+      "same_engine_switch": false,
+      "ready_seconds": 5.875,
+      "bytes": {
+        "odt": 9872,
+        "docx": 4998,
+        "pdf": 8274,
+        "reopened_docx": 5406
+      }
+    },
+    {
+      "app": "calc",
+      "server_stopped": true,
+      "offline": true,
+      "from_service_worker": true,
+      "same_engine_switch": true,
+      "ready_seconds": 1.115,
+      "bytes": {
+        "ods": 9507,
+        "xlsx": 5510,
+        "pdf": 9360,
+        "reopened_xlsx": 5872
+      }
+    }
+  ],
+  "page_errors": [],
+  "external_requests": [
+    "https://cdn.zetaoffice.net/zetaoffice_latest/soffice.js",
+    "https://cdn.zetaoffice.net/zetaoffice_latest/soffice.data.js.metadata",
+    "https://cdn.zetaoffice.net/zetaoffice_latest/soffice.data",
+    "https://cdn.zetaoffice.net/zetaoffice_latest/soffice.wasm",
+    "https://cdn.jsdelivr.net/npm/zetajs@1.2.0/source/zeta.js"
+  ],
+  "ok": true
+}

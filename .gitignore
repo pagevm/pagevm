@@ -1,0 +1,19 @@
+# ZetaOffice WebAssembly mirror binaries (soffice.wasm is 155 MB > GitHub 100 MB limit).
+# Restore and SHA-256-verify locally after cloning:
+#   python3 local/fetch.py plesk/httpdocs/local
+# Or download the complete offline bundle from GitHub Releases.
+/plesk/httpdocs/local/vendor/soffice.wasm
+/plesk/httpdocs/local/vendor/soffice.data
+/plesk/httpdocs/local/vendor/soffice.js
+/plesk/httpdocs/local/vendor/soffice.data.js.metadata
+/plesk/httpdocs/local/vendor/zeta.js
+/plesk/httpdocs/local/vendor/ready.json
+/local/vendor/
+
+# Workspace and runtime artifacts
+/.worktrees/
+__pycache__/
+*.py[cod]
+/out/
+.pytest_cache/
+.DS_Store

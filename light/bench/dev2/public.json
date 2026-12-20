@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-20",
+  "method": "curl -sSL, public GET, followed redirects",
+  "checks": [
+    {
+      "url": "https://pagevm.com/local",
+      "http": 404,
+      "bytes": 808,
+      "title": "404 Not Found",
+      "sha256": "b9347f234dc3c8d56e015e86d88a1400415db8f7a5ad91f02b6a2323c10a4187"
+    },
+    {
+      "url": "https://pagevm.com/local/",
+      "http": 404,
+      "bytes": 808,
+      "title": "404 Not Found",
+      "sha256": "b9347f234dc3c8d56e015e86d88a1400415db8f7a5ad91f02b6a2323c10a4187"
+    },
+    {
+      "url": "https://pagevm.com/",
+      "http": 200,
+      "bytes": 1653,
+      "title": "Domain Default page",
+      "sha256": "dec620c9784abd40d3a278ae2ca4ad29c29f1d1731d5fc17371265d434ab634a"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "method": "curl HTTPS GET --compressed, decoded SHA-256 vs assets.json, no JavaScript execution",
+  "requests": [
+    {
+      "name": "soffice.js",
+      "status": 200,
+      "bytes_downloaded": 171649,
+      "decoded_bytes": 858124,
+      "seconds": 2.305,
+      "curl_exit": 0,
+      "ok": true
+    },
+    {
+      "name": "soffice.data.js.metadata",
+      "status": 200,
+      "bytes_downloaded": 215180,
+      "decoded_bytes": 215180,
+      "seconds": 2.883,
+      "curl_exit": 0,
+      "ok": true
+    },
+    {
+      "name": "soffice.data",
+      "status": 200,
+      "bytes_downloaded": 15891013,
+      "decoded_bytes": 99520604,
+      "seconds": 4.289,
+      "curl_exit": 0,
+      "ok": true
+    },
+    {
+      "name": "soffice.wasm",
+      "status": 200,
+      "bytes_downloaded": 36279250,
+      "decoded_bytes": 161667499,
+      "seconds": 4.399,
+      "curl_exit": 0,
+      "ok": true
+    },
+    {
+      "name": "zeta.js",
+      "status": 200,
+      "bytes_downloaded": 6574,
+      "decoded_bytes": 42946,
+      "seconds": 3.116,
+      "curl_exit": 0,
+      "ok": true
+    }
+  ],
+  "downloaded_bytes": 52563666,
+  "ok": true
+}

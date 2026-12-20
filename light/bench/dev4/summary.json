@@ -1,0 +1,150 @@
+{
+  "tasks": [
+    {
+      "platform": "Local",
+      "test": "demo_office",
+      "source": "voice",
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "total_ms": 4649.6,
+      "speech_ms": 3297.3,
+      "plan_ms": 6.51,
+      "execution_ms": 1263.5
+    },
+    {
+      "platform": "Local",
+      "test": "demo_mixed",
+      "source": "voice",
+      "dsl": [
+        "WRITER DOCX",
+        "CALC XLSX"
+      ],
+      "total_ms": 2420.41,
+      "speech_ms": 1476.84,
+      "plan_ms": 1.34,
+      "execution_ms": 864.57
+    },
+    {
+      "platform": "Local",
+      "test": "wav_upload",
+      "source": "voice",
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "total_ms": 2245.05,
+      "speech_ms": 1447.16,
+      "plan_ms": 1.36,
+      "execution_ms": 779.21
+    },
+    {
+      "platform": "Local",
+      "test": "fake_mic",
+      "source": "voice",
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "total_ms": 8297.01,
+      "speech_ms": 1672.74,
+      "plan_ms": 1.24,
+      "execution_ms": 974.68
+    },
+    {
+      "platform": "Local",
+      "test": "typed_total",
+      "source": "text",
+      "dsl": [
+        "TOTAL SHOW"
+      ],
+      "total_ms": 52.53,
+      "speech_ms": null,
+      "plan_ms": 0.55,
+      "execution_ms": 0.1
+    },
+    {
+      "platform": "Host",
+      "test": "documents",
+      "source": "voice",
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "total_ms": 3083.2,
+      "speech_ms": 1681.9,
+      "plan_ms": 1.9,
+      "execution_ms": 1110.94
+    },
+    {
+      "platform": "Host",
+      "test": "audit",
+      "source": "voice",
+      "dsl": [
+        "TOTAL SHOW",
+        "AUDIT OCR"
+      ],
+      "total_ms": 4095.4,
+      "speech_ms": 1390.5,
+      "plan_ms": 9.7,
+      "execution_ms": 1466.57
+    },
+    {
+      "platform": "Host",
+      "test": "total",
+      "source": "voice",
+      "dsl": [
+        "TOTAL SHOW"
+      ],
+      "total_ms": 2177.1,
+      "speech_ms": 818.5,
+      "plan_ms": 1.5,
+      "execution_ms": 61.24
+    },
+    {
+      "platform": "Host",
+      "test": "report",
+      "source": "text",
+      "dsl": [
+        "REPORT PACK"
+      ],
+      "total_ms": 3998.1,
+      "speech_ms": null,
+      "plan_ms": 1.7,
+      "execution_ms": 2703.73
+    },
+    {
+      "platform": "noVNC QEMU",
+      "test": "office",
+      "source": "voice",
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "total_ms": 315015,
+      "speech_ms": 34776,
+      "plan_ms": 16787.1,
+      "execution_ms": 247218.68
+    },
+    {
+      "platform": "noVNC QEMU",
+      "test": "audit",
+      "source": "voice",
+      "dsl": [
+        "TOTAL SHOW",
+        "AUDIT OCR"
+      ],
+      "total_ms": 749644,
+      "speech_ms": 28208.1,
+      "plan_ms": 1055.7,
+      "execution_ms": 707822.42
+    }
+  ],
+  "verified": 11,
+  "refusals": {
+    "local": 5,
+    "host": 3,
+    "policy": 19
+  }
+}

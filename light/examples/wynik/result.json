@@ -1,0 +1,132 @@
+{
+  "schema": "pagevm.task/1",
+  "job": "pagevm-20261220-143151-07d7324d",
+  "status": "ok",
+  "stage": "done",
+  "count": 3,
+  "amountCents": 45000,
+  "finished": [
+    "voice",
+    "pty",
+    "web",
+    "uno",
+    "tts"
+  ],
+  "steps": {
+    "voice": {
+      "ms": 544.18,
+      "result": {
+        "command": "uruchom raport",
+        "engine": "Vosk",
+        "demo": true
+      }
+    },
+    "pty": {
+      "ms": 45.48,
+      "result": {
+        "ok": true,
+        "total": 45000,
+        "amountCents": 45000,
+        "rows": 3,
+        "tty": true,
+        "actions": [
+          "1",
+          "2",
+          "q"
+        ],
+        "trace": "terminal.txt",
+        "elapsed_ms": 45.46
+      }
+    },
+    "web": {
+      "ms": 1362.28,
+      "result": {
+        "ok": true,
+        "amountCents": 45000,
+        "total": 45000,
+        "ocrCents": 45000,
+        "rows": 3,
+        "chartBars": 3,
+        "chromium": "158.0.8127.0",
+        "chromiumSandboxRequested": true,
+        "visible": false,
+        "pageErrors": 0,
+        "blockedRequests": 0,
+        "image": "total.png",
+        "ocrEngine": "Tesseract eng",
+        "imageSHA256": "8d87ea29fcdd6efae0cb0c6eaafaeec4dce88a2caf6634448ef55f7f40229747",
+        "ocrSecondPass": false,
+        "launch_ready_ms": 800.383,
+        "ocr_ms": 173.336,
+        "elapsed_ms": 1362.264
+      }
+    },
+    "uno": {
+      "ms": 857.21,
+      "result": {
+        "ok": true,
+        "engine": "LibreOffice UNO",
+        "amountCents": 45000,
+        "formula": "=SUM(B2:B4)",
+        "calcReadBack": true,
+        "writerReadBack": true,
+        "pdfHeader": true,
+        "visibleRequested": false,
+        "rows": 3,
+        "transport": "LibreOfficeKit",
+        "files": [
+          "ledger.ods",
+          "report.odt",
+          "report.pdf"
+        ],
+        "elapsedMs": 856.6
+      }
+    },
+    "tts": {
+      "ms": 14.86,
+      "result": {
+        "engine": "espeak-ng",
+        "lang": "pl",
+        "file": "result.wav",
+        "sample_rate": 22050,
+        "frames": 92093,
+        "seconds": 4.177,
+        "peak": 25500,
+        "bytes": 184230,
+        "sha256": "a53416cad2804d5e8b64572ad531471ecc97bf9e6de71af8135d9469ad549f08"
+      }
+    }
+  },
+  "files": {
+    "terminal.txt": {
+      "bytes": 301,
+      "sha256": "29973b1cef6d3feae68541615ecfce36b6f972d6c765dac912696ab4336e8090"
+    },
+    "total.png": {
+      "bytes": 1237,
+      "sha256": "8d87ea29fcdd6efae0cb0c6eaafaeec4dce88a2caf6634448ef55f7f40229747"
+    },
+    "ledger.ods": {
+      "bytes": 10379,
+      "sha256": "0bb103ed0a360e8c80294cb4264cab987ba24dd27d8dc87f857cb3175455f778"
+    },
+    "report.odt": {
+      "bytes": 10786,
+      "sha256": "6fe7e74fa92964d1a4ff731d8647223f5639c6221e62b2d4247c9d9917f678a7"
+    },
+    "report.pdf": {
+      "bytes": 23818,
+      "sha256": "8421e6c6a04c99db6c8199ad87750b48725ef8493539eb88261d32198c07e397"
+    },
+    "result.wav": {
+      "bytes": 184230,
+      "sha256": "a53416cad2804d5e8b64572ad531471ecc97bf9e6de71af8135d9469ad549f08"
+    }
+  },
+  "engine": "local",
+  "currency": "PLN",
+  "workflow": "report",
+  "source": "sample",
+  "ms": 2832.96,
+  "usage": null
+}

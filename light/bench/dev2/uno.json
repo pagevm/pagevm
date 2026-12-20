@@ -1,0 +1,87 @@
+{
+  "ok": true,
+  "os": "Linux",
+  "machine": "x86_64",
+  "method": "New UNO worker and profile per trial. No initial sample discarded. External verification excluded from elapsedMs.",
+  "elapsedMedianMs": 769.9,
+  "trials": [
+    {
+      "ok": true,
+      "engine": "LibreOffice UNO",
+      "amountCents": 45000,
+      "formula": "=SUM(B2:B4)",
+      "calcReadBack": true,
+      "writerReadBack": true,
+      "pdfHeader": true,
+      "visibleRequested": false,
+      "rows": 3,
+      "transport": "LibreOfficeKit",
+      "files": [
+        "ledger.ods",
+        "report.odt",
+        "report.pdf"
+      ],
+      "elapsedMs": 709.5,
+      "pdfText": true,
+      "bytes": {
+        "ledger.ods": 10379,
+        "report.odt": 10788,
+        "report.pdf": 23818
+      },
+      "formulaCount": 1,
+      "privateFiles": true
+    },
+    {
+      "ok": true,
+      "engine": "LibreOffice UNO",
+      "amountCents": 999,
+      "formula": "=SUM(B2:B4)",
+      "calcReadBack": true,
+      "writerReadBack": true,
+      "pdfHeader": true,
+      "visibleRequested": false,
+      "rows": 3,
+      "transport": "LibreOfficeKit",
+      "files": [
+        "ledger.ods",
+        "report.odt",
+        "report.pdf"
+      ],
+      "elapsedMs": 769.9,
+      "pdfText": true,
+      "bytes": {
+        "ledger.ods": 10332,
+        "report.odt": 10675,
+        "report.pdf": 23367
+      },
+      "formulaCount": 1,
+      "privateFiles": true
+    },
+    {
+      "ok": true,
+      "engine": "LibreOffice UNO",
+      "amountCents": 5021990,
+      "formula": "=SUM(B2:B4)",
+      "calcReadBack": true,
+      "writerReadBack": true,
+      "pdfHeader": true,
+      "visibleRequested": false,
+      "rows": 3,
+      "transport": "LibreOfficeKit",
+      "files": [
+        "ledger.ods",
+        "report.odt",
+        "report.pdf"
+      ],
+      "elapsedMs": 789.8,
+      "pdfText": true,
+      "bytes": {
+        "ledger.ods": 10232,
+        "report.odt": 10742,
+        "report.pdf": 23753
+      },
+      "formulaCount": 1,
+      "privateFiles": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "ok": true,
+  "samples": [
+    {
+      "requestId": "2a4bc1136fb5d8c41a47b2268e2d989f",
+      "files": [
+        "terminal.txt",
+        "ledger.ods",
+        "report.odt",
+        "report.pdf",
+        "result.wav",
+        "result.json"
+      ],
+      "ms": 247218.68,
+      "usage": {
+        "samples": 201,
+        "MiB_max": 681.24,
+        "MiB_mean": 620.65,
+        "cpu_one_core_pct": 170.22,
+        "scope": "desktop container only, sampled every second"
+      },
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "amountCents": 140000,
+      "verified": true
+    },
+    {
+      "requestId": "b81a16b2faf72ceefb08d46d03356bc7",
+      "files": [
+        "terminal.txt",
+        "total.png",
+        "result.wav",
+        "result.json"
+      ],
+      "ms": 707822.42,
+      "usage": {
+        "samples": 474,
+        "MiB_max": 679.88,
+        "MiB_mean": 642.0,
+        "cpu_one_core_pct": 179.4,
+        "scope": "desktop container only, sampled every second"
+      },
+      "dsl": [
+        "TOTAL SHOW",
+        "AUDIT OCR"
+      ],
+      "amountCents": 140000,
+      "verified": true
+    }
+  ]
+}

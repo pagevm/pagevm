@@ -1,0 +1,44 @@
+{
+  "browser": "158.0.8127.0",
+  "os": "Linux x86_64",
+  "size_bytes": 262304353,
+  "mirror": true,
+  "phases": [
+    {
+      "app": "writer",
+      "server_stopped": false,
+      "offline": false,
+      "from_service_worker": false,
+      "ready_seconds": 10.104
+    },
+    {
+      "app": "calc",
+      "server_stopped": true,
+      "offline": true,
+      "from_service_worker": true,
+      "ready_seconds": 6.355,
+      "bytes": {
+        "ods": 9505,
+        "xlsx": 5510,
+        "pdf": 9360,
+        "reopened_xlsx": 5873
+      }
+    },
+    {
+      "app": "writer",
+      "server_stopped": true,
+      "offline": true,
+      "from_service_worker": true,
+      "ready_seconds": 5.402,
+      "bytes": {
+        "odt": 9874,
+        "docx": 5002,
+        "pdf": 8274,
+        "reopened_docx": 5407
+      }
+    }
+  ],
+  "page_errors": [],
+  "external_requests": [],
+  "ok": true
+}

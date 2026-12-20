@@ -1,0 +1,131 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PageVM Light",
+    "version": "0.17.0-dev.4"
+  },
+  "servers": [
+    {
+      "url": "/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "security": [
+    {
+      "session": []
+    }
+  ],
+  "paths": {
+    "/capabilities": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Lista obsługiwanych operacji"
+          }
+        }
+      }
+    },
+    "/run": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "example": {
+                "steps": [
+                  {
+                    "op": "open",
+                    "app": "sheet"
+                  },
+                  {
+                    "op": "sum"
+                  },
+                  {
+                    "op": "plot"
+                  },
+                  {
+                    "op": "note"
+                  },
+                  {
+                    "op": "speak"
+                  }
+                ]
+              },
+              "schema": {
+                "type": "object",
+                "required": [
+                  "steps"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "op"
+                      ],
+                      "properties": {
+                        "op": {
+                          "type": "string",
+                          "enum": [
+                            "open",
+                            "install",
+                            "sum",
+                            "plot",
+                            "note",
+                            "speak",
+                            "demo",
+                            "list",
+                            "help",
+                            "snapshot",
+                            "import",
+                            "command",
+                            "set_csv",
+                            "rows"
+                          ]
+                        },
+                        "app": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        },
+                        "package": {
+                          "type": "object"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Wynik wykonania w przeglądarce"
+          },
+          "400": {
+            "description": "Niepoprawny plan"
+          },
+          "409": {
+            "description": "Nie ma widza lub jest zajęty"
+          },
+          "504": {
+            "description": "Brak potwierdzenia. Zweryfikuj stan przed kolejną próbą."
+          }
+        }
+      }
+    }
+  }
+}

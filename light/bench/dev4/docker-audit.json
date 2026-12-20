@@ -1,0 +1,102 @@
+{
+  "schema": "pagevm.task/1",
+  "job": "pagevm-router-b81a16b2faf72ceefb08d46d03356bc7",
+  "status": "ok",
+  "stage": "done",
+  "count": 5,
+  "amountCents": 140000,
+  "finished": [
+    "pty",
+    "web",
+    "tts"
+  ],
+  "steps": {
+    "pty": {
+      "ms": 20566.79,
+      "result": {
+        "ok": true,
+        "total": 140000,
+        "amountCents": 140000,
+        "rows": 5,
+        "tty": true,
+        "actions": [
+          "1",
+          "2",
+          "q"
+        ],
+        "trace": "terminal.txt",
+        "elapsed_ms": 20559.657
+      }
+    },
+    "web": {
+      "ms": 681961.25,
+      "result": {
+        "ok": true,
+        "amountCents": 140000,
+        "total": 140000,
+        "ocrCents": 140000,
+        "rows": 5,
+        "chartBars": 5,
+        "chromium": "156.0.8078.79",
+        "chromiumSandboxRequested": true,
+        "visible": true,
+        "pageErrors": 0,
+        "blockedRequests": 0,
+        "image": "total.png",
+        "ocrEngine": "Tesseract eng",
+        "imageSHA256": "3342ea43fd26aded63ad8c55169b59ff29a7db1d2e8c57211d1cbf600f57c4e1",
+        "ocrSecondPass": false,
+        "launch_ready_ms": 451988.775,
+        "ocr_ms": 12700.057,
+        "elapsed_ms": 681952.259
+      }
+    },
+    "tts": {
+      "ms": 2395.41,
+      "result": {
+        "engine": "espeak-ng",
+        "lang": "pl",
+        "file": "result.wav",
+        "sample_rate": 22050,
+        "frames": 87949,
+        "seconds": 3.989,
+        "peak": 24851,
+        "bytes": 175942,
+        "sha256": "5c6ed93220f5b0285cc33fafc7e6c2f0dc7a137e0ca4795790dd1f49b933cff5"
+      }
+    }
+  },
+  "files": {
+    "terminal.txt": {
+      "bytes": 350,
+      "sha256": "7ce7f01ddca71a10784c5effc16aad76a20183b76aebd005303bea5c583f18b6"
+    },
+    "total.png": {
+      "bytes": 1333,
+      "sha256": "3342ea43fd26aded63ad8c55169b59ff29a7db1d2e8c57211d1cbf600f57c4e1"
+    },
+    "result.wav": {
+      "bytes": 175942,
+      "sha256": "5c6ed93220f5b0285cc33fafc7e6c2f0dc7a137e0ca4795790dd1f49b933cff5"
+    }
+  },
+  "engine": "local",
+  "currency": "PLN",
+  "workflow": "audit",
+  "source": "kiosk",
+  "requestId": "b81a16b2faf72ceefb08d46d03356bc7",
+  "dsl": [
+    "TOTAL SHOW",
+    "AUDIT OCR"
+  ],
+  "rowsSHA256": "2045a0fd1392226b600b7f915737477061aaa7b7ad2b8dc0a0af477ebbdcdf7d",
+  "ms": 707822.42,
+  "usage": {
+    "samples": 474,
+    "MiB_max": 679.88,
+    "MiB_mean": 642.0,
+    "cpu_one_core_pct": 179.4,
+    "scope": "desktop container only, sampled every second"
+  },
+  "verified": true
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "time": "2026-12-20T16:33:52.209Z",
+    "event": "Uprawnienia",
+    "detail": "TOTAL SHOW · CALC ODS · WRITER ODT · WRITER PDF · AUDIT OCR · REPORT PACK",
+    "policy": {
+      "ops": [
+        "TOTAL SHOW",
+        "CALC ODS",
+        "WRITER ODT",
+        "WRITER PDF",
+        "AUDIT OCR",
+        "REPORT PACK"
+      ],
+      "maxRows": 100,
+      "maxCents": 500000,
+      "maxRuns": 6,
+      "ttlSec": 1800,
+      "voice": true
+    },
+    "remaining": 6,
+    "expiresAt": 1797786228450,
+    "expired": false
+  },
+  {
+    "time": "2026-12-20T16:39:19.564Z",
+    "event": "Zweryfikowano",
+    "source": "voice",
+    "detail": "CALC ODS → WRITER PDF",
+    "amountCents": 140000,
+    "requestId": "2a4bc1136fb5d8c41a47b2268e2d989f",
+    "remaining": 5,
+    "rowsSHA256": "2045a0fd1392226b600b7f915737477061aaa7b7ad2b8dc0a0af477ebbdcdf7d",
+    "totalMs": 315015,
+    "speechMs": 34776,
+    "planMs": 16787.1
+  },
+  {
+    "time": "2026-12-20T16:52:03.926Z",
+    "event": "Zweryfikowano",
+    "source": "voice",
+    "detail": "TOTAL SHOW → AUDIT OCR",
+    "amountCents": 140000,
+    "requestId": "b81a16b2faf72ceefb08d46d03356bc7",
+    "remaining": 4,
+    "rowsSHA256": "2045a0fd1392226b600b7f915737477061aaa7b7ad2b8dc0a0af477ebbdcdf7d",
+    "totalMs": 749644,
+    "speechMs": 28208.1,
+    "planMs": 1055.7
+  }
+]

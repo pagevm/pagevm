@@ -1,0 +1,255 @@
+{
+  "source": "PageVM-0.16.0-dev.4.zip",
+  "input_sha256": "f51761c902f8fe047d37fe66dd690f181cce8dbd038229abf52c40be700f63af",
+  "system": "Linux x86_64",
+  "python": "3.12.16",
+  "samples": 1,
+  "method": "CLI process duration includes verification, excludes initial and final archive fingerprint collection. Warm and cold caches uncontrolled.",
+  "compact": {
+    "action": "compact",
+    "input_bytes": 451357656,
+    "output_bytes": 349522476,
+    "entries": 1672,
+    "unique_payloads": 1404,
+    "verified": true,
+    "wall_seconds": 15.496
+  },
+  "restore": {
+    "action": "restore",
+    "input_bytes": 349522476,
+    "output_bytes": 451357656,
+    "entries": 1672,
+    "unique_payloads": 1404,
+    "verified": true,
+    "wall_seconds": 19.234
+  },
+  "peak_child_rss_kib": 19936,
+  "store_sha256": "cdd9b0c0371cb262068b0a45fc96ad57bad197caa2d7ece412da5125bfbff557",
+  "restored_zip_sha256": "f51761c902f8fe047d37fe66dd690f181cce8dbd038229abf52c40be700f63af",
+  "bytes_saved": 101835180,
+  "percent_saved": 22.56,
+  "largest_compressed_members": [
+    {
+      "path": "pagevm/Pulpit.html",
+      "bytes": 110309444,
+      "packed_bytes": 80540824
+    },
+    {
+      "path": "pagevm/public/voice/vendor/pl-0.22.tar.gz",
+      "bytes": 53162934,
+      "packed_bytes": 53162934
+    },
+    {
+      "path": "pagevm/voice/vendor/pl-0.22.tar.gz",
+      "bytes": 53162934,
+      "packed_bytes": 53162934
+    },
+    {
+      "path": "pagevm/desktop/browser/guest/start-v86.gz",
+      "bytes": 48595479,
+      "packed_bytes": 48595479
+    },
+    {
+      "path": "pagevm/public/desktop.html",
+      "bytes": 45515196,
+      "packed_bytes": 31918799
+    },
+    {
+      "path": "pagevm/desktop/browser/guest/linux.iso",
+      "bytes": 31457280,
+      "packed_bytes": 30689033
+    },
+    {
+      "path": "pagevm/public/voice/live/vendor/espeak-ng-sources.tar.gz",
+      "bytes": 16319824,
+      "packed_bytes": 16319824
+    },
+    {
+      "path": "pagevm/voice/live/vendor/espeak-ng-sources.tar.gz",
+      "bytes": 16319824,
+      "packed_bytes": 16319824
+    },
+    {
+      "path": "pagevm/public/voice/live/vendor/espeak-ng.wasm",
+      "bytes": 18485010,
+      "packed_bytes": 9152972
+    },
+    {
+      "path": "pagevm/voice/live/vendor/espeak-ng.wasm",
+      "bytes": 18485010,
+      "packed_bytes": 9152972
+    }
+  ],
+  "duplicate_groups": 247,
+  "duplicate_entries": 268,
+  "duplicate_uncompressed_bytes": 135459047,
+  "duplicate_compressed_payload_bytes": 101983818,
+  "largest_duplicate_groups": [
+    [
+      {
+        "path": "pagevm/public/voice/vendor/pl-0.22.tar.gz",
+        "bytes": 53162934,
+        "packed_bytes": 53162934
+      },
+      {
+        "path": "pagevm/voice/vendor/pl-0.22.tar.gz",
+        "bytes": 53162934,
+        "packed_bytes": 53162934
+      }
+    ],
+    [
+      {
+        "path": "pagevm/public/voice/live/vendor/espeak-ng-sources.tar.gz",
+        "bytes": 16319824,
+        "packed_bytes": 16319824
+      },
+      {
+        "path": "pagevm/voice/live/vendor/espeak-ng-sources.tar.gz",
+        "bytes": 16319824,
+        "packed_bytes": 16319824
+      }
+    ],
+    [
+      {
+        "path": "pagevm/public/voice/live/vendor/espeak-ng.wasm",
+        "bytes": 18485010,
+        "packed_bytes": 9152972
+      },
+      {
+        "path": "pagevm/voice/live/vendor/espeak-ng.wasm",
+        "bytes": 18485010,
+        "packed_bytes": 9152972
+      }
+    ],
+    [
+      {
+        "path": "pagevm/PageVM.svgdoc.svg",
+        "bytes": 7370620,
+        "packed_bytes": 5985109
+      },
+      {
+        "path": "pagevm/public/PageVM.svgdoc.svg",
+        "bytes": 7370620,
+        "packed_bytes": 5985109
+      }
+    ],
+    [
+      {
+        "path": "pagevm/public/runtime/guest/buildroot-bzimage.bin",
+        "bytes": 5166352,
+        "packed_bytes": 5151611
+      },
+      {
+        "path": "pagevm/runtime/guest/buildroot-bzimage.bin",
+        "bytes": 5166352,
+        "packed_bytes": 5151611
+      }
+    ],
+    [
+      {
+        "path": "pagevm/public/engines/vendor/pyodide/pyodide.asm.wasm",
+        "bytes": 10105545,
+        "packed_bytes": 3158281
+      },
+      {
+        "path": "pagevm/engines/vendor/pyodide/pyodide.asm.wasm",
+        "bytes": 10105545,
+        "packed_bytes": 3158281
+      }
+    ],
+    [
+      {
+        "path": "pagevm/public/engines/vendor/ort/ort-wasm-simd-threaded.wasm",
+        "bytes": 11210254,
+        "packed_bytes": 2878576
+      },
+      {
+        "path": "pagevm/engines/vendor/ort/ort-wasm-simd-threaded.wasm",
+        "bytes": 11210254,
+        "packed_bytes": 2878576
+      }
+    ],
+    [
+      {
+        "path": "pagevm/public/engines/vendor/pyodide/python_stdlib.zip",
+        "bytes": 2360737,
+        "packed_bytes": 2360737
+      },
+      {
+        "path": "pagevm/engines/vendor/pyodide/python_stdlib.zip",
+        "bytes": 2360737,
+        "packed_bytes": 2360737
+      }
+    ],
+    [
+      {
+        "path": "pagevm/TESTY.html",
+        "bytes": 734683,
+        "packed_bytes": 545919
+      },
+      {
+        "path": "pagevm/portable/results/TESTY.html",
+        "bytes": 734683,
+        "packed_bytes": 545919
+      }
+    ],
+    [
+      {
+        "path": "pagevm/public/engines/vendor/v86/v86-fallback.wasm",
+        "bytes": 2026913,
+        "packed_bytes": 389137
+      },
+      {
+        "path": "pagevm/engines/vendor/v86/v86-fallback.wasm",
+        "bytes": 2026913,
+        "packed_bytes": 389137
+      }
+    ]
+  ],
+  "verified_executable_files": 53,
+  "archive_hashes_identical": true,
+  "all_member_sha256_equal": true,
+  "series": {
+    "python": "3.12.16",
+    "input_sha256": "f51761c902f8fe047d37fe66dd690f181cce8dbd038229abf52c40be700f63af",
+    "implementation_sha256": "1847c71d8a1f123c9bb89386d2bdc1897c554c9af84e0d0c2e545b10a6e55fc8",
+    "warmup": {
+      "compact_seconds": 22.071,
+      "compact_bytes": 349522476,
+      "restore_seconds": 18.619,
+      "restore_bytes": 451357656,
+      "zip_sha256_equal": true,
+      "store_sha256": "f4b6b40f6385dee81c21524174ed5ada8bb10fc8a58789d84af0c4728c0349d1"
+    },
+    "samples": [
+      {
+        "compact_seconds": 15.3,
+        "compact_bytes": 349522476,
+        "restore_seconds": 17.367,
+        "restore_bytes": 451357656,
+        "zip_sha256_equal": true,
+        "store_sha256": "3b7b6a2a2f7f307eabe1569d20dc0da1e00590bd609dfc4830ba5a2fbd54eb5e"
+      },
+      {
+        "compact_seconds": 15.557,
+        "compact_bytes": 349522476,
+        "restore_seconds": 16.168,
+        "restore_bytes": 451357656,
+        "zip_sha256_equal": true,
+        "store_sha256": "30980fc54aa4c2ecce0add21a4180d634434c0bf666c975cfa04eacdedd9b320"
+      },
+      {
+        "compact_seconds": 16.719,
+        "compact_bytes": 349522476,
+        "restore_seconds": 16.212,
+        "restore_bytes": 451357656,
+        "zip_sha256_equal": true,
+        "store_sha256": "ec34d5b2c95eae95c61c6588f6f40d9e53af56f9e7be4c361ea8a0579b57dc3f"
+      }
+    ],
+    "median_seconds": {
+      "compact": 15.557,
+      "restore": 16.212
+    }
+  }
+}

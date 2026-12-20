@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl" data-office="@OFFICE@" data-network="@NETWORK@">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="@TOKEN@">
+<title>PageVM · Pracownia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#141f38;background:#f4f6fc;font:16px/1.45 'Liberation Sans',sans-serif}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}button{border:none;background:none}button:focus-visible,a:focus-visible{outline:3px solid #7769f4;outline-offset:2px}
+header{height:64px;display:flex;align-items:center;padding:0 20px;background:#fff;border-bottom:1px solid #dfe4f0;gap:7px}
+header button,header a{font-size:15px;font-weight:bold;padding:10px 16px;border-radius:9px}
+header button:hover,header a:hover{background:#f3f5fc}
+header button.active{background:#eae8ff;color:#4132c2}
+header .logo{display:flex;align-items:center;font-size:21px;padding:4px 16px 4px 4px;margin-right:12px;gap:10px}
+.logo i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#5242d9;color:white;font-size:24px}
+#status{margin-left:auto;color:#496080;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#save{background:#5442d8;color:white}
+header button{white-space:nowrap}aside code{color:#dcd8ff}
+main{width:min(1032px,92vw);margin:0 auto;padding-top:51px}
+h1{font-size:43px;letter-spacing:-1.3px;line-height:1.15;margin:10px 0}
+p{margin:0;color:#516384}small{color:#5444c8;letter-spacing:1.8px;font-weight:bold}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:32px 0 25px}
+.card{background:white;border:1px solid #d9e0f0;border-radius:17px;text-align:left;padding:24px 23px 20px;position:relative;box-shadow:0 5px 16px #2b3d7710}
+.card:hover{border-color:#9c94fa;box-shadow:0 10px 20px #2b3d7716}
+.card em{position:absolute;right:24px;top:24px;font-style:normal;font-size:22px;color:#66738e}
+.card svg{height:58px;width:58px;display:block;margin-bottom:24px}.card strong{display:block;font-size:23px;margin-bottom:5px}.card span{color:#61708a;font-size:15px}
+aside{display:flex;gap:18px;align-items:center;background:#182540;color:#eef6ff;padding:22px 26px;border-radius:16px}
+aside p{color:#ced9f3;font-size:15px;margin-top:3px}aside a{margin-left:auto;white-space:nowrap;padding:11px 20px;border-radius:9px;background:#f2efff;color:#3a3599;font-weight:bold}
+footer{margin-top:22px;font-size:15px;color:#566987}footer b{color:#213453}
+#screen{height:calc(100vh - 64px);background:#121c30;position:relative}#surface{width:100%;height:100%}#message{position:absolute;top:45%;left:0;right:0;text-align:center;color:#fff;pointer-events:none}
+#files{margin:auto;width:680px;border:0;border-radius:16px;padding:28px;color:#182540}#files::backdrop{background:#11193599}
+#files button{color:#5146d9;padding:12px 0}#files h2{margin:0 0 16px}#files p{margin:15px 0}code{color:#5146d9}
+html[data-office="0"] [data-app="writer"],html[data-office="0"] [data-app="calc"],html[data-office="1"] #optional{display:none}
+html[data-office="0"] .deck{grid-template-columns:repeat(1,minmax(210px,390px))}
+html[data-network="0"] #net{display:none}
+#exit{color:#5041cb;border:1px solid #d5cfef;margin-left:4px;padding:8px 12px}
+#files{max-width:95vw;max-height:90vh}
+@media(max-width:930px){#status{display:none}header{padding:0 10px;overflow:auto;white-space:nowrap}header button,header .logo{font-size:14px;padding:9px;margin:0}header .logo i{display:none}.deck{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.card{padding:16px}.card svg{margin-bottom:13px;width:40px;height:40px}main{padding-top:25px}h1{font-size:30px}}
+</style>
+<body>
+<header>
+<button class="logo active" data-app="home"><i>P</i>PageVM</button>
+<button data-app="writer">Writer</button><button data-app="calc">Calc</button><button data-app="browser">Przeglądarka</button>
+
+<button id="how">Pliki</button>
+<span id="status" role="status">Dysk lokalny</span>
+<button id="retry" hidden>Połącz ponownie</button><button id="open" hidden>Otwórz</button><button id="save" hidden>Zapisz</button>
+<button id="exit">Wróć do PageVM</button>
+</header>
+<main id="home">
+<small>PRACOWNIA &nbsp; / &nbsp; LIGHT</small>
+<h1>Co chcesz otworzyć?</h1>
+<p>Wybierz aplikację. Możesz przełączać się między dokumentami bez ich zamykania.</p>
+<div class="deck">
+<button class="card" data-app="writer"><em>↗</em>
+<svg viewBox="0 0 60 60"><rect width="60" height="60" rx="14" fill="#e1efff"/><path d="M17 11H35L44 20V49H17Z" fill="#246bcc"/><path d="M35 11V20H44M23 27H38M23 33H38M23 39H33" stroke="white" fill="none" stroke-width="2.5"/></svg>
+<strong>LibreOffice Writer</strong><span>tekst.odt &nbsp;·&nbsp; Dokument tekstowy</span></button>
+<button class="card" data-app="calc"><em>↗</em>
+<svg viewBox="0 0 60 60"><rect width="60" height="60" rx="14" fill="#d9f6ec"/><rect x="12" y="13" width="36" height="34" rx="3" fill="#108866"/><path d="M12 24H48M12 35H48M24 24V47M36 24V47" stroke="white" stroke-width="2.5"/></svg>
+<strong>LibreOffice Calc</strong><span>arkusz.ods &nbsp;·&nbsp; Arkusz kalkulacyjny</span></button>
+<button class="card" data-app="browser"><em>↗</em>
+<svg viewBox="0 0 60 60"><rect width="60" height="60" rx="14" fill="#edeaff"/><g stroke="#6352d6" fill="none" stroke-width="3"><circle cx="30" cy="30" r="18"/><ellipse cx="30" cy="30" rx="8" ry="18"/><path d="M12 30H48"/></g></svg>
+<strong>Chromium</strong><span>Osobny profil<span id="net"> &nbsp;·&nbsp; HTTPS</span></span></button>
+</div>
+<aside id="optional"><div><b>Potrzebujesz LibreOffice?</b>
+<p>Na komputerze wykonaj <code>sh light/desktop/launch.sh stop</code> i <code>sh light/desktop/launch.sh --office</code>. Profil i zapisane pliki zostaną zachowane.</p></div></aside>
+<footer><b>Zapisuj pliki przed zatrzymaniem.</b> Powrót do PageVM ukrywa aplikację. Jej proces pozostaje aktywny do zamknięcia okna lub zatrzymania usług.</footer>
+</main>
+<section id="screen" hidden><div id="surface"></div><div id="message" role="status"></div></section>
+<dialog id="files"><h2>Pliki na trwałym dysku</h2>
+<p>Pobrane i zapisane pliki znajdziesz w <code>/home/pagevm/Downloads</code>. W LibreOffice użyj przycisku „Zapisz” lub Ctrl+S.</p>
+<p>Prześlij plik poleceniem <code>sh light/desktop/launch.sh wgraj plik.odt</code>. W LibreOffice kliknij „Otwórz” i wskaż plik w <code>/home/pagevm/Wejscie</code>. Użyj „Zapisz jako”, aby umieścić kopię bezpośrednio w Downloads.</p>
+<p>Polecenie <code>sh light/desktop/launch.sh odbierz</code> tworzy kopię plików z Downloads na hoście. Pamiętaj, by wykonać kopię przed usunięciem woluminu.</p>
+<button id="dismiss">Wróć do pracy</button></dialog>
+<script type="module" src="/desk.mjs"></script>
+</body></html>

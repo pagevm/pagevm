@@ -1,0 +1,52 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.16",
+  "kind": "POSIX PTY, automated fixed menu in a separate process, no shell",
+  "scope": "Host. Includes row validation, Python startup, PTY interaction, process shutdown and terminal.txt. Excludes Docker and noVNC.",
+  "tests_passed": 8,
+  "warmup_ms": 65.128,
+  "samples_ms": [
+    36.233,
+    102.892,
+    65.966,
+    121.702,
+    68.173,
+    57.662,
+    37.007,
+    51.485,
+    49.064,
+    45.234,
+    65.151
+  ],
+  "median_ms": 57.662,
+  "max_ms": 121.702,
+  "verified_result": {
+    "ok": true,
+    "total": 45000,
+    "amountCents": 45000,
+    "rows": 3,
+    "tty": true,
+    "actions": [
+      "1",
+      "2",
+      "q"
+    ],
+    "trace": "terminal.txt"
+  },
+  "sample_trace": [
+    "PageVM  /  Kontrola wydatków",
+    "[1] Podlicz    [2] Przygotuj raport    [q] Zakończ",
+    "Wybór > 1",
+    "Liczba pozycji  3",
+    "Suma  450,00 zł",
+    "Wybór > 2",
+    "Raport wydatków  /  największe pozycje",
+    "1. Sterownik  230,40 zł",
+    "2. Obudowa  160,20 zł",
+    "3. Zasilanie  59,40 zł",
+    "Raport gotowy  450,00 zł",
+    "Wybór > q",
+    "Zamknięto."
+  ]
+}

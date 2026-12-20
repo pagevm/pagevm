@@ -1,0 +1,13 @@
+PageVM  /  Kontrola wydatków
+[1] Podlicz    [2] Przygotuj raport    [q] Zakończ
+Wybór > 1
+Liczba pozycji  3
+Suma  450,00 zł
+Wybór > 2
+Raport wydatków  /  największe pozycje
+1. Sterownik  230,40 zł
+2. Obudowa  160,20 zł
+3. Zasilanie  59,40 zł
+Raport gotowy  450,00 zł
+Wybór > q
+Zamknięto.

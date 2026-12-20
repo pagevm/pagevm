@@ -1,0 +1,95 @@
+{
+  "schema": "pagevm.task/1",
+  "job": "pagevm-20261220-142814-a2f804fd",
+  "status": "ok",
+  "stage": "done",
+  "count": 3,
+  "amountCents": 14105,
+  "finished": [
+    "pty",
+    "web",
+    "tts"
+  ],
+  "steps": {
+    "pty": {
+      "ms": 8197.74,
+      "result": {
+        "ok": true,
+        "total": 14105,
+        "amountCents": 14105,
+        "rows": 3,
+        "tty": true,
+        "actions": [
+          "1",
+          "2",
+          "q"
+        ],
+        "trace": "terminal.txt",
+        "elapsed_ms": 8195.507
+      }
+    },
+    "web": {
+      "ms": 168972.43,
+      "result": {
+        "ok": true,
+        "amountCents": 14105,
+        "total": 14105,
+        "ocrCents": 14105,
+        "rows": 3,
+        "chartBars": 3,
+        "chromium": "156.0.8078.79",
+        "chromiumSandboxRequested": true,
+        "visible": true,
+        "pageErrors": 0,
+        "blockedRequests": 0,
+        "image": "total.png",
+        "ocrEngine": "Tesseract eng",
+        "imageSHA256": "73401a512ad4df02bad952ed1df4a7702bce1e5b5c5b61ab2347d312d5791cc3",
+        "ocrSecondPass": false,
+        "launch_ready_ms": 119252.195,
+        "ocr_ms": 5137.725,
+        "elapsed_ms": 168971.111
+      }
+    },
+    "tts": {
+      "ms": 297.11,
+      "result": {
+        "engine": "espeak-ng",
+        "lang": "pl",
+        "file": "result.wav",
+        "sample_rate": 22050,
+        "frames": 113266,
+        "seconds": 5.137,
+        "peak": 27978,
+        "bytes": 226576,
+        "sha256": "6ce841e699dd83dcf7a2ff6171c65c3e0d94dda2b69a9be9592b8b76ae93d199"
+      }
+    }
+  },
+  "files": {
+    "terminal.txt": {
+      "bytes": 276,
+      "sha256": "c437d47949ffe65e368c13c74b71b607a76342226280026aed48ba640f81027e"
+    },
+    "total.png": {
+      "bytes": 1516,
+      "sha256": "73401a512ad4df02bad952ed1df4a7702bce1e5b5c5b61ab2347d312d5791cc3"
+    },
+    "result.wav": {
+      "bytes": 226576,
+      "sha256": "6ce841e699dd83dcf7a2ff6171c65c3e0d94dda2b69a9be9592b8b76ae93d199"
+    }
+  },
+  "engine": "local",
+  "currency": "PLN",
+  "workflow": "audit",
+  "source": "csv",
+  "ms": 177838.87,
+  "usage": {
+    "samples": 149,
+    "MiB_max": 649.87,
+    "MiB_mean": 577.52,
+    "cpu_one_core_pct": 172.78,
+    "scope": "desktop container only, sampled every second"
+  }
+}

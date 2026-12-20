@@ -1,0 +1,16 @@
+{
+  "name": "PageVM Local · Biuro offline",
+  "short_name": "PageVM Local",
+  "lang": "pl",
+  "id": "./",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#4334ac",
+  "background_color": "#f4f6fb",
+  "icons":[{"src":"./mark.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}],
+  "shortcuts":[
+    {"name":"Writer", "url":"./?new=writer"},
+    {"name":"Calc", "url":"./?new=calc"}
+  ]
+}

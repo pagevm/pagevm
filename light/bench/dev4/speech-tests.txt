@@ -1,0 +1,10 @@
+test_endpoints (__main__.Bounds.test_endpoints) ... ok
+test_exact (__main__.Bounds.test_exact) ... ok
+test_gap (__main__.Bounds.test_gap) ... ok
+test_inconsistent_header (__main__.Bounds.test_inconsistent_header) ... ok
+test_malformed (__main__.Bounds.test_malformed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK

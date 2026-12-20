@@ -1,0 +1,108 @@
+{
+  "schema": "pagevm.task/1",
+  "job": "pagevm-router-2a4bc1136fb5d8c41a47b2268e2d989f",
+  "status": "ok",
+  "stage": "done",
+  "count": 5,
+  "amountCents": 140000,
+  "finished": [
+    "pty",
+    "uno",
+    "tts"
+  ],
+  "steps": {
+    "pty": {
+      "ms": 26969.67,
+      "result": {
+        "ok": true,
+        "total": 140000,
+        "amountCents": 140000,
+        "rows": 5,
+        "tty": true,
+        "actions": [
+          "1",
+          "2",
+          "q"
+        ],
+        "trace": "terminal.txt",
+        "elapsed_ms": 26967.565
+      }
+    },
+    "uno": {
+      "ms": 218069.59,
+      "result": {
+        "ok": true,
+        "engine": "LibreOffice UNO",
+        "amountCents": 140000,
+        "formula": "=SUM(B2:B6)",
+        "calcReadBack": true,
+        "writerReadBack": true,
+        "pdfHeader": true,
+        "visibleRequested": true,
+        "rows": 5,
+        "transport": "pipe",
+        "files": [
+          "ledger.ods",
+          "report.odt",
+          "report.pdf"
+        ],
+        "elapsedMs": 218002.2
+      }
+    },
+    "tts": {
+      "ms": 1255.65,
+      "result": {
+        "engine": "espeak-ng",
+        "lang": "pl",
+        "file": "result.wav",
+        "sample_rate": 22050,
+        "frames": 87949,
+        "seconds": 3.989,
+        "peak": 24851,
+        "bytes": 175942,
+        "sha256": "5c6ed93220f5b0285cc33fafc7e6c2f0dc7a137e0ca4795790dd1f49b933cff5"
+      }
+    }
+  },
+  "files": {
+    "terminal.txt": {
+      "bytes": 350,
+      "sha256": "7ce7f01ddca71a10784c5effc16aad76a20183b76aebd005303bea5c583f18b6"
+    },
+    "ledger.ods": {
+      "bytes": 12178,
+      "sha256": "82676ba866d2bf6c8b0379083dec40cd28d996efb3563b06a546058d56a5be27"
+    },
+    "report.odt": {
+      "bytes": 12521,
+      "sha256": "4ba71f9aced6fa1f295db29012bb910c33f4c39fae7ee77d650bc4a3059ec4d4"
+    },
+    "report.pdf": {
+      "bytes": 20004,
+      "sha256": "67f10517ffe13ea244c6823052db60c1daf449afbb931215dea061868b32f181"
+    },
+    "result.wav": {
+      "bytes": 175942,
+      "sha256": "5c6ed93220f5b0285cc33fafc7e6c2f0dc7a137e0ca4795790dd1f49b933cff5"
+    }
+  },
+  "engine": "local",
+  "currency": "PLN",
+  "workflow": "documents",
+  "source": "kiosk",
+  "requestId": "2a4bc1136fb5d8c41a47b2268e2d989f",
+  "dsl": [
+    "CALC ODS",
+    "WRITER PDF"
+  ],
+  "rowsSHA256": "2045a0fd1392226b600b7f915737477061aaa7b7ad2b8dc0a0af477ebbdcdf7d",
+  "ms": 247218.68,
+  "usage": {
+    "samples": 201,
+    "MiB_max": 681.24,
+    "MiB_mean": 620.65,
+    "cpu_one_core_pct": 170.22,
+    "scope": "desktop container only, sampled every second"
+  },
+  "verified": true
+}

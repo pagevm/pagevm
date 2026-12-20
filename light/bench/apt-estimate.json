@@ -1,0 +1,208 @@
+{
+  "started_utc": "2026-12-20T13:31:17+00:00",
+  "finished_utc": "2026-12-20T13:31:24+00:00",
+  "method": "apt-get --print-uris -y --no-install-recommends install. Dependency resolution only. No package installation or .deb download.",
+  "apt_version": "apt 3.0.3 (amd64)",
+  "source": {
+    "image": "docker.io/library/debian:trixie-slim",
+    "architecture": "amd64",
+    "manifest": "sha256:110eb7328fd5fe79e6ffe98b9049db1d444f645f6978f5b3575aefdf998d4dea",
+    "debian_version": "13.8",
+    "base_dpkg_status_sha256": "6390ca83b0fc668284a4a42fda22ef80d251510cc49dde9c90c06de70e4b8b39",
+    "base_package_count": 78,
+    "repository": "https://deb.debian.org/debian/dists/trixie/main/binary-amd64/Packages.xz",
+    "inrelease": "https://deb.debian.org/debian/dists/trixie/InRelease",
+    "inrelease_date": "Sat, 21 Nov 2026 09:15:44 UTC",
+    "inrelease_sha256": "bfacad4ca61899ce20d4a0d439f29339f66541561b67506364efb88e27dee870",
+    "verified_with_debian_archive_keyring": true,
+    "packages_uncompressed_sha256": "2efd6103f013081f8118f4c9f228739bc97bff2e4e1de496f80458c7e72a24ac"
+  },
+  "inputs": [
+    {
+      "path": "light/desktop/Dockerfile",
+      "sha256": "d3866963ba5596daa34a44661d4ccad3787d7b36b9ff2e2d9d0fcad81ae1edec",
+      "apt_install_requests": [
+        [
+          "chromium",
+          "chromium-sandbox",
+          "tigervnc-standalone-server",
+          "x11-xkb-utils",
+          "x11-utils",
+          "xkb-data",
+          "python3",
+          "python3-websockets",
+          "fonts-dejavu-core",
+          "fonts-liberation",
+          "ca-certificates"
+        ],
+        [
+          "libreoffice-writer",
+          "libreoffice-calc",
+          "libreoffice-style-colibre",
+          "fonts-crosextra-carlito"
+        ]
+      ]
+    },
+    {
+      "path": "desktop/tiger/Dockerfile",
+      "sha256": "f21ef234300d139df23aaaffc936855db3def32ad2124719f60133aafa1ea6bb",
+      "apt_install_requests": [
+        [
+          "chromium",
+          "chromium-sandbox",
+          "libreoffice-writer",
+          "libreoffice-calc",
+          "libreoffice-style-colibre",
+          "fonts-crosextra-carlito",
+          "tigervnc-standalone-server",
+          "x11-xkb-utils",
+          "x11-utils",
+          "xkb-data",
+          "python3",
+          "python3-pip",
+          "php-cli",
+          "php-mbstring",
+          "php-sqlite3",
+          "fonts-dejavu-core",
+          "fonts-liberation",
+          "ca-certificates",
+          "tzdata"
+        ]
+      ]
+    }
+  ],
+  "profiles": {
+    "browser": {
+      "archives": 200,
+      "compressed_bytes": 231395500,
+      "download_mib": 220.68,
+      "net_installed_kib": 838863,
+      "net_installed_mib": 819.2,
+      "resolve_seconds": 1.396,
+      "selected_requested_versions": {
+        "python3": "3.13.5-1",
+        "ca-certificates": "20250419+deb13u1",
+        "fonts-dejavu-core": "2.37-8",
+        "fonts-liberation": "1:2.1.5-3",
+        "xkb-data": "2.42-1",
+        "x11-utils": "7.7+7",
+        "chromium": "156.0.8078.79-1~deb13u1",
+        "chromium-sandbox": "156.0.8078.79-1~deb13u1",
+        "python3-websockets": "15.0.1-1",
+        "x11-xkb-utils": "7.7+9",
+        "tigervnc-standalone-server": "1.15.0+dfsg-2.1~deb13u1"
+      },
+      "closure_sha256": "ac9df181f12356030e4852e8cac4f92eec71e7ada9aeeac8b3c4fb1c17736e26"
+    },
+    "office": {
+      "archives": 312,
+      "compressed_bytes": 360013912,
+      "download_mib": 343.34,
+      "net_installed_kib": 1279084,
+      "net_installed_mib": 1249.11,
+      "resolve_seconds": 1.577,
+      "selected_requested_versions": {
+        "libreoffice-style-colibre": "4:25.2.3-2+deb13u9",
+        "fonts-dejavu-core": "2.37-8",
+        "fonts-liberation": "1:2.1.5-3",
+        "libreoffice-calc": "4:25.2.3-2+deb13u9",
+        "libreoffice-writer": "4:25.2.3-2+deb13u9",
+        "python3": "3.13.5-1",
+        "ca-certificates": "20250419+deb13u1",
+        "xkb-data": "2.42-1",
+        "x11-utils": "7.7+7",
+        "chromium": "156.0.8078.79-1~deb13u1",
+        "chromium-sandbox": "156.0.8078.79-1~deb13u1",
+        "fonts-crosextra-carlito": "20230309-2",
+        "python3-websockets": "15.0.1-1",
+        "x11-xkb-utils": "7.7+9",
+        "tigervnc-standalone-server": "1.15.0+dfsg-2.1~deb13u1"
+      },
+      "closure_sha256": "45f89f3f35e06aa4f5d4ea3c8a1ba572b062afe26a0f89dd3db44b8a18dec330"
+    },
+    "legacy": {
+      "archives": 327,
+      "compressed_bytes": 365734920,
+      "download_mib": 348.79,
+      "net_installed_kib": 1309871,
+      "net_installed_mib": 1279.17,
+      "resolve_seconds": 1.195,
+      "selected_requested_versions": {
+        "libreoffice-style-colibre": "4:25.2.3-2+deb13u9",
+        "fonts-dejavu-core": "2.37-8",
+        "fonts-liberation": "1:2.1.5-3",
+        "libreoffice-calc": "4:25.2.3-2+deb13u9",
+        "libreoffice-writer": "4:25.2.3-2+deb13u9",
+        "python3": "3.13.5-1",
+        "ca-certificates": "20250419+deb13u1",
+        "xkb-data": "2.42-1",
+        "x11-utils": "7.7+7",
+        "chromium": "156.0.8078.79-1~deb13u1",
+        "chromium-sandbox": "156.0.8078.79-1~deb13u1",
+        "fonts-crosextra-carlito": "20230309-2",
+        "php-cli": "2:8.4+96",
+        "php-mbstring": "2:8.4+96",
+        "php-sqlite3": "2:8.4+96",
+        "python3-pip": "25.1.1+dfsg-1",
+        "x11-xkb-utils": "7.7+9",
+        "tigervnc-standalone-server": "1.15.0+dfsg-2.1~deb13u1"
+      },
+      "closure_sha256": "3857ff7cfb875911c996707264b8d018d2701730681cdbf61ff14b25a11d90b0"
+    },
+    "office_incremental": {
+      "archives": 112,
+      "compressed_bytes": 128618412,
+      "download_mib": 122.66,
+      "net_installed_kib": 440221,
+      "net_installed_mib": 429.9,
+      "resolve_seconds": 1.38,
+      "selected_requested_versions": {
+        "libreoffice-style-colibre": "4:25.2.3-2+deb13u9",
+        "libreoffice-calc": "4:25.2.3-2+deb13u9",
+        "libreoffice-writer": "4:25.2.3-2+deb13u9",
+        "fonts-crosextra-carlito": "20230309-2"
+      },
+      "closure_sha256": "ee639982641925dd35eb1ff3e00fe0d479ebdb014f9c57b9752c332a595502b2"
+    }
+  },
+  "savings": {
+    "office_to_browser": {
+      "archives": 112,
+      "download_bytes": 128618412,
+      "download_mib": 122.66,
+      "download_percent": 35.73,
+      "net_installed_mib": 429.9,
+      "net_installed_percent": 34.42
+    },
+    "legacy_to_browser": {
+      "archives": 127,
+      "download_bytes": 134339420,
+      "download_mib": 128.12,
+      "download_percent": 36.73,
+      "net_installed_mib": 459.97,
+      "net_installed_percent": 35.96
+    },
+    "legacy_to_office": {
+      "archives": 15,
+      "download_bytes": 5721008,
+      "download_mib": 5.46,
+      "download_percent": 1.56,
+      "net_installed_mib": 30.07,
+      "net_installed_percent": 2.35
+    }
+  },
+  "checks": {
+    "browser_plus_office_layer_same_closure_as_combined": true,
+    "legacy_matches_prior_uri_list": true,
+    "all_archive_sizes_match_signed_index": true
+  },
+  "assumptions": [
+    "OFFICE=0 is browser. OFFICE=1 is office including the common browser layer. Legacy defaults use WITH_REFERENCE=0.",
+    "The browser package closure was recorded as installed in a separate simulated dpkg status file before resolving office_incremental. No software was installed.",
+    "Trixie main only, same snapshot and upstream slim status for each profile. Security and updates suites can change the real build.",
+    "Download sums refer to compressed .deb payloads. Net installed is the change in Debian Installed-Size metadata. MiB is 1048576 bytes.",
+    "Excludes the base image, package index, PyPI, scripts, bind mounts, cache and generated files. Neither size measures a Docker image, ZIP, disk usage on a host or runtime RAM.",
+    "Resolution times cover the local APT command with the index already available. These are not build or startup times.",
+    "Closure SHA-256 covers sorted rows of URL-decoded relative archive path, size in bytes and archive SHA-256, separated by spaces and terminated by LF."
+  ]
+}

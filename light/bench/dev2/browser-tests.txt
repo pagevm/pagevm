@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "browser": "158.0.8127.0",
+  "method": "Local internal PageVM HTTP UI, Playwright clicks, full task, temporary home. No Docker or RFB. Archive verified.",
+  "source": "kiosk",
+  "steps": [
+    "voice",
+    "pty",
+    "web",
+    "uno",
+    "tts"
+  ],
+  "ms": 2796.56,
+  "amountCents": 45000,
+  "pageErrors": []
+}
+Both noVNC viewers, synthetic RFB, browser-only gate, close and Open/Save key events OK
+OK file_offline_sheet
+OK viewport_390_sheet
+OK file_demo
+OK viewport_390_notes
+OK file_note_reload
+OK bridge_started
+OK no_token_403
+OK unsupported_op_400
+OK no_viewer_409
+OK cli_connected
+OK cli_demo
+OK cli_timer
+OK csv_450
+OK cli_shell_sum
+OK cli_html_waits_for_launch
+OK html_sandbox
+OK html_roundtrip_10pct
+OK html_roundtrip_20pct
+OK viewport_390_html
+OK bridge_data_reload
+OK bridge_timer_reload
+OK no_uncaught_page_errors
+checked stream documents 9032
+checked stream audit 14105
+Both noVNC viewers, synthetic RFB, white-to-color, browser-only gate, close and Open/Save key events OK

@@ -1,0 +1,36 @@
+{
+  "os": "Linux",
+  "version": "158.0.8127.0",
+  "checks": [
+    "no_overwrite",
+    "deterministic",
+    "duplicate",
+    "first_csv_loaded",
+    "html_inactive",
+    "discovery_redacted",
+    "plan",
+    "bad_header_rejected",
+    "no_partial_changes",
+    "bundle_roundtrip",
+    "reload_no_autorun",
+    "run_plan"
+  ],
+  "bundle_bytes": 44406,
+  "cli_demo_ms": [
+    157.749,
+    159.964,
+    118.919,
+    124.501,
+    161.522,
+    141.966,
+    125.201,
+    137.493,
+    209.023,
+    217.269,
+    239.878
+  ],
+  "cli_median_ms": 157.749,
+  "method": "After one CLI warm-up. Includes Python process, HTTP, web app and ACK. No audio or rendering wait.",
+  "ok": true,
+  "passed": 12
+}

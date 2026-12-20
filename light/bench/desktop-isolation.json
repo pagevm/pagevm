@@ -1,0 +1,30 @@
+{
+  "ok": true,
+  "profiles": {
+    "kiosk": {
+      "browser": [
+        {
+          "filters": 1,
+          "flags_ok": true,
+          "mode": 2,
+          "no_capabilities": true,
+          "no_new_privs": 1,
+          "pid_depth": 1,
+          "uid": 10001
+        }
+      ],
+      "ok": true,
+      "renderer": [
+        {
+          "filters": 2,
+          "flags_ok": true,
+          "mode": 2,
+          "no_capabilities": true,
+          "no_new_privs": 1,
+          "pid_depth": 3,
+          "uid": 10001
+        }
+      ]
+    }
+  }
+}

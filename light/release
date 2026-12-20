@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Build standalone page and ZIP. Only approved release paths are read."""
+import hashlib, json, stat, sys, zipfile, shutil, os
+from pathlib import Path
+sys.dont_write_bytecode=True
+import server
+base=Path(__file__).resolve().parent
+root=base.parent
+def build():
+    if len(sys.argv)!=2:raise SystemExit('python3 light/release nowy.zip')
+    dst=Path(sys.argv[1])
+    if dst.suffix!='.zip':raise SystemExit('Wybierz nazwę .zip')
+    parts={}
+    def add(f,name=None):
+        if f.is_symlink() or f.resolve()!=f or not f.is_file():raise ValueError(f.name)
+        parts[name or f.relative_to(root).as_posix()]=f.read_bytes()
+    for f in ('pagevm','desktop/bridge.py','desktop/office/arkusz.ods','desktop/office/tekst.odt'):
+        add(root/f)
+    for f in (root/'desktop/vendor/novnc').rglob('*'):
+        if f.is_file() and not any(k.startswith('.') for k in f.relative_to(root).parts):add(f)
+    for name in ('terminal.txt','total.png','ledger.ods','report.odt','report.pdf','result.wav','result.json'):
+        add(base/'examples'/'wynik'/name)
+    for f in (root/'local').iterdir():
+        if f.is_file() and f.suffix in ('.md','.py','.html','.js','.css','.txt','.conf','.wasm','.wav','.onnx','.mjs','.webmanifest','.svg','.json'):
+            add(f)
+    sys.path.insert(0,str(root/'local'))
+    from serve import SHELL,VOICE,voice_dir
+    add(root/'bin/verify.php')
+    for folder in ('plesk','licenses'):
+        for f in (root/folder).rglob('*'):
+            rel=f.relative_to(root).as_posix()
+            if rel.startswith('plesk/httpdocs/local/') or not f.is_file():continue
+            if (folder=='licenses' and f.parent==root/'licenses') or f.name=='.htaccess' or f.suffix in ('.md','.py','.json','.conf','.php'):
+                add(f)
+    for name in SHELL:
+        add(root/'local'/name,'plesk/httpdocs/local/'+name)
+    prefix='plesk/httpdocs/local/vendor/'
+    vendor=Path(os.environ.get('PAGEVM_OFFICE_VENDOR',root/prefix)).resolve()
+    assets=json.loads(parts['local/assets.json'])
+    streams={}
+    def digest(f):
+        h=hashlib.sha256()
+        with f.open('rb') as src:
+            for buf in iter(lambda:src.read(524288),b''):h.update(buf)
+        return h.hexdigest()
+    for a in assets:
+        name=a['name']
+        if Path(name).name!=name:raise ValueError(name)
+        f=vendor/name
+        if not f.is_file() or f.is_symlink() or f.stat().st_size!=a['bytes'] or digest(f)!=a['sha256']:
+            raise ValueError(f'Niepoprawny silnik {f}')
+        streams[prefix+name]=(f,a['sha256'])
+    import base64
+    for name in VOICE:
+        f=voice_dir(vendor)/name
+        if not f.is_file() or f.is_symlink():raise ValueError(f'Brak pliku głosu {name}')
+        checksum=digest(f)
+        pin=b'sha256-'+base64.b64encode(bytes.fromhex(checksum))
+        if pin not in parts['local/sw.js']:raise ValueError(f'Błędny skrót głosu {name}')
+        streams[prefix+name]=(f,checksum)
+    parts[prefix+'ready.json']=(json.dumps({'sha256':assets[0]['sha256']})+'\n').encode()
+    for globs in ['bench/dev4/novnc-*.png','bench/dev4/*.json','bench/dev4/*.txt','bench/dev4/*.md','bench/dev4/*.py','bench/dev4/*.mjs','slm/*.py','slm/*.md','bench/dev3/*.json','bench/dev3/*.md','bench/dev3/*.txt','bench/dev3/*.py','runner/*.py','runner/*.md','bench/dev2/*.json','bench/dev2/*.txt','bench/dev2/*.md','bench/dev2/*.py','*.py','*.md','release','desktop/*','desktop/.dockerignore','ui/*','examples/*','bench/*.py','bench/*.json','bench/*.md','bench/unit.txt']:
+        for f in base.glob(globs):
+            if f.name=='README-Light.md' or f.name.startswith('.') and f.name!='.dockerignore' or f.is_dir():continue
+            add(f)
+    add(base/'README-Light.md' if (base/'README-Light.md').exists() else root/'README.md','README.md')
+    add(base/'Tiger.sh' if (base/'Tiger.sh').exists() else root/'Tiger.sh','Tiger.sh')
+    parts['PageVM.html']=server.page(bridge=False)
+    parts['light/openapi.json']=(json.dumps(server.schema(),ensure_ascii=False,indent=2)+'\n').encode()
+    for f in ['local/sw.js','local/index.html','light/runner/executor.py','light/examples/uruchom-raport.wav','light/desktop/novnc.mjs','desktop/vendor/novnc/core/rfb.js','light/ui/app.js','light/desktop/.dockerignore','light/bench/RAPORT.md']:
+        if not parts.get(f):raise ValueError(f)
+    sums={k:hashlib.sha256(v).hexdigest() for k,v in parts.items()}
+    sums.update({k:v[1] for k,v in streams.items()})
+    parts['SHA256SUMS']=''.join(sums[k]+'  '+k+'\n' for k in sorted(sums)).encode()
+    with zipfile.ZipFile(dst,'x') as z:
+        for name in sorted(parts.keys()|streams.keys()):
+            info=zipfile.ZipInfo('pagevm/'+name,(2026,12,20,0,0,0))
+            info.create_system=3
+            mode=0o755 if name.endswith('.sh') or name in ('pagevm','light/release') else 0o644
+            info.external_attr=(stat.S_IFREG|mode)<<16
+            info.compress_type=zipfile.ZIP_DEFLATED
+            if name in streams:
+                with z.open(info,'w') as stream,streams[name][0].open('rb') as src:
+                    shutil.copyfileobj(src,stream,524288)
+            else:z.writestr(info,parts[name],compresslevel=6)
+    with zipfile.ZipFile(dst) as z:
+        if z.testzip():raise ValueError('ZIP CRC')
+        print(len(z.infolist()),sum(i.file_size for i in z.infolist()),dst.stat().st_size,digest(dst))
+if __name__=='__main__':build()

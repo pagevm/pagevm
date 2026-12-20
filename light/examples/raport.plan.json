@@ -1,0 +1,20 @@
+{
+  "steps": [
+    {
+      "op": "open",
+      "app": "sheet"
+    },
+    {
+      "op": "sum"
+    },
+    {
+      "op": "plot"
+    },
+    {
+      "op": "note"
+    },
+    {
+      "op": "speak"
+    }
+  ]
+}

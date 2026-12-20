@@ -1,0 +1,20 @@
+<!doctype html><html lang="pl"><meta charset="utf-8"><title>Rezerwa projektu</title>
+<style>body{font:16px/1.5 system-ui;color:#192642;background:#f4f6fb;padding:24px;border-radius:20px}output{display:block;color:#4437b8;font-size:32px;font-weight:bold}input{font:inherit;width:85px}</style>
+<h2>Rezerwa projektu</h2><p>Kliknij „Przekaż tylko sumę” w PageVM.</p><label>Rezerwa w % <input type="number" value="10" id="rate" min="0" max="200"></label><p>Kwota z rezerwą</p><output id="result">—</output>
+<script>
+let cents=null;
+function update(){
+ if(cents===null)return;
+ const rate=document.getElementById('rate');
+ if(!rate.checkValidity()||rate.value==='')return;
+ const value=Math.round(cents*(1+Number(rate.value)/100));
+ const text=(value/100).toLocaleString('pl-PL',{minimumFractionDigits:2})+' zł';
+ document.getElementById('result').textContent=text;
+ parent.postMessage({type:'pagevm.result.v1',text},'*');
+}
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data?.type!=='pagevm.total.v1'||!Number.isSafeInteger(e.data.amountCents))return;
+ cents=e.data.amountCents;update();
+});
+document.getElementById('rate').oninput=update;
+</script></html>

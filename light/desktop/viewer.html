@@ -1,0 +1,21 @@
+<!doctype html><html lang="pl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PageVM Light · TigerVNC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;background:#0e1426;color:#edf2ff;display:flex;flex-direction:column;font:15px/1.35 system-ui,sans-serif}
+header,footer,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer{padding:12px 2vw;justify-content:space-between}strong{font-size:20px;letter-spacing:-.7px}b{background:#6955ea;border-radius:8px;padding:4px 8px;font-size:15px;color:white}
+nav{gap:7px}button{background:#29314e;border:0;border-radius:8px;color:#eef2ff;padding:9px 14px;font:inherit;cursor:pointer}button:hover,button:focus{background:#5345bc}#viewer{min-height:0;flex:1}
+#state[data-kind=ready]{color:#8ce4c5}footer{color:#b0bbd8;font-size:13px}#state[data-kind=error]{color:#ffb1b1}
+@media(max-width:680px){button{padding:5px 9px}footer{font-size:12px}nav{gap:4px}body{font-size:13px}}
+#boot{position:fixed;left:50%;top:48%;transform:translate(-50%,-50%);width:min(380px,88vw);padding:20px 24px;border:1px solid #d5daf5;border-radius:16px;background:#fff;color:#202847;box-shadow:0 12px 50px #161f511c}
+#boot strong{font-size:18px}#boot p{color:#515f80;font-size:14px}#boot button{font-size:13px}#bootTime{float:right;font-variant-numeric:tabular-nums;color:#4b3ad4}
+</style>
+<header><strong><b>DEV</b> PageVM</strong>
+<nav><button id="full">Pełny ekran</button><button id="again" hidden>Połącz ponownie</button></nav>
+<span id="state" role="status">Łączenie…</span></header>
+<main id="viewer"></main>
+<aside id="boot" hidden><span id="bootTime">0 s</span><strong>Uruchamiam pulpit</strong><p id="bootText" role="status">TigerVNC odbiera połączenie. Czekam na obraz aplikacji.</p><button id="hideBoot">Ukryj komunikat</button></aside>
+<footer><span>TigerVNC · noVNC · Chromium</span><span>Stały profil · Zapisz pliki przed zatrzymaniem. Eksport przez <code>sh light/desktop/launch.sh odbierz</code>.</span></footer>
+<script type="module" src="/tiger.mjs"></script>
+</html>

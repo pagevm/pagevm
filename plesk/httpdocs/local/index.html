@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: https://cdn.zetaoffice.net https://cdn.jsdelivr.net; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PageVM · Biuro w przeglądarce</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#4334ac">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./" target="_blank" rel="noopener"><span>P</span> PageVM Local</a>
+    <span class="divider"></span>
+    <strong id="name">Biuro</strong>
+    <nav aria-label="Nowy dokument">
+      <a id="newWriter" href="./index.html?new=writer">+ Writer</a>
+      <a id="newCalc" href="./index.html?new=calc">+ Calc</a>
+    </nav>
+    <button id="r-toggle" class="primary" aria-expanded="false" aria-controls="assistant">Zleć zadanie</button>
+    <div id="actions" hidden>
+      <button id="open" title="Zastąp bieżący dokument plikiem z urządzenia">Otwórz…</button>
+      <input id="input" type="file" accept=".docx,.odt,.xlsx,.ods" hidden>
+      <select id="format" aria-label="Format kopii"></select>
+      <button id="save" class="primary">Pobierz kopię</button>
+    </div>
+  </header>
+  <main>
+    <canvas id="qtcanvas" tabindex="0" aria-label="Edytor ZetaOffice"></canvas>
+    <section id="intro">
+      <div class="card">
+        <small>PAGEVM &nbsp;/&nbsp; ZETAOFFICE &nbsp;·&nbsp; WEBASSEMBLY</small>
+        <h1 id="title">Biuro w przeglądarce</h1>
+        <p>Silnik oparty na LibreOffice działa na tym urządzeniu. Pliki otwierasz z dysku i pobierasz po edycji. Interfejs pakietu jest po angielsku.</p>
+        <p id="status" role="status">Sprawdzam obsługę pamięci współdzielonej…</p>
+        <progress id="progress" hidden aria-label="Instalacja"></progress>
+        <div id="setup" hidden>
+          <p>Przy pierwszym uruchomieniu skopiuj silnik i polski model mowy do pamięci przeglądarki. Potrzebujesz ok. 335 MB miejsca na dane witryny oraz pamięci na pracę aplikacji. Kolejny start offline jest możliwy, jeśli przeglądarka zachowa dane.</p>
+          <button id="local" class="primary" hidden>Zainstaluj z pakietu</button>
+          <button id="install">Pobierz z CDN i uruchom</button>
+          <p class="fine"><button id="persist">Zachowaj silnik offline</button> <span id="retention">Opcjonalna prośba o zachowanie danych witryny.</span></p>
+          <p class="fine">Przycisk CDN łączy z cdn.zetaoffice.net i cdn.jsdelivr.net. Transfer zależy od kompresji i może wynieść do 263 MB. Każdy składnik sprawdzamy za pomocą SHA-256. <a href="./notices.txt" target="_blank" rel="noopener">Pochodzenie i licencje</a></p>
+        </div>
+        <div id="prepared" hidden><a href="./?new=writer">Otwórz Writer</a> · <a href="./?new=calc">Otwórz Calc</a></div>
+        <button id="retry" hidden>Spróbuj ponownie</button>
+        <noscript>Włącz JavaScript w przeglądarce.</noscript>
+      </div>
+    </section>
+  </main>
+  <aside id="assistant" aria-label="Wykonawca zadań" hidden>
+    <div class="r-head"><small>PAGEVM LOCAL &nbsp;·&nbsp; ONNX</small><button id="r-close" aria-label="Zamknij panel">✕</button></div>
+    <h2>Co chcesz przygotować?</h2>
+    <div id="r-choices"></div>
+    <label for="r-input">Polecenie</label>
+    <textarea id="r-input" rows="2" maxlength="480" spellcheck="false">Zapisz arkusz ODS, potem utwórz dokument PDF</textarea>
+    <div class="r-head"><label for="r-csv">Dane zadania w PLN</label>
+      <label id="r-file-btn" for="r-file">Wczytaj CSV ↑</label><input id="r-file" type="file" accept=".csv,text/csv" class="r-hidden"></div>
+    <textarea id="r-csv" rows="4" maxlength="80000" spellcheck="false">Pozycja;Kwota
+Obudowa;160,20
+Sterownik;230,40
+Zasilanie;59,40</textarea>
+    <p class="fine">Model używa powyższych danych. Otwarty dokument pozostaje bez zmian. W karcie zostaje dziewięć ostatnich wyników. Pobierz pliki przed zamknięciem.</p>
+    <button id="r-plan" class="primary">Pokaż plan</button>
+    <section id="r-review" hidden>
+      <pre id="r-dsl"></pre><p id="r-meta" class="fine"></p>
+      <button id="r-run" class="primary">Zatwierdź i wykonaj</button>
+    </section>
+    <p id="r-status" role="status">Rozdziel polecenia słowem „potem”. Do tworzenia plików potrzebny jest uruchomiony edytor.</p>
+    <div id="r-files"></div>
+  </aside>
+  <footer>
+    <span id="notice" role="status">Plik pozostaje na urządzeniu.</span>
+    <span>Zapis na dysku przez „Pobierz kopię”. Zmiany w RAM znikną po zamknięciu karty.</span>
+  </footer>
+  <script src="./app.js"></script>
+  <script type="module" src="./route-ui.mjs"></script>
+</body>
+</html>

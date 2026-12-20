@@ -1,0 +1,73 @@
+{
+  "schema": "pagevm.task/1",
+  "job": "pagevm-router-018dafb5902da7a14478ffd0b9b17082",
+  "status": "ok",
+  "stage": "done",
+  "count": 5,
+  "amountCents": 140000,
+  "finished": [
+    "pty",
+    "tts"
+  ],
+  "steps": {
+    "pty": {
+      "ms": 13350.51,
+      "result": {
+        "ok": true,
+        "total": 140000,
+        "amountCents": 140000,
+        "rows": 5,
+        "tty": true,
+        "actions": [
+          "1",
+          "2",
+          "q"
+        ],
+        "trace": "terminal.txt",
+        "elapsed_ms": 13330.928
+      }
+    },
+    "tts": {
+      "ms": 1735.08,
+      "result": {
+        "engine": "espeak-ng",
+        "lang": "pl",
+        "file": "result.wav",
+        "sample_rate": 22050,
+        "frames": 87949,
+        "seconds": 3.989,
+        "peak": 24851,
+        "bytes": 175942,
+        "sha256": "5c6ed93220f5b0285cc33fafc7e6c2f0dc7a137e0ca4795790dd1f49b933cff5"
+      }
+    }
+  },
+  "files": {
+    "terminal.txt": {
+      "bytes": 350,
+      "sha256": "7ce7f01ddca71a10784c5effc16aad76a20183b76aebd005303bea5c583f18b6"
+    },
+    "result.wav": {
+      "bytes": 175942,
+      "sha256": "5c6ed93220f5b0285cc33fafc7e6c2f0dc7a137e0ca4795790dd1f49b933cff5"
+    }
+  },
+  "engine": "local",
+  "currency": "PLN",
+  "workflow": "total",
+  "source": "kiosk",
+  "requestId": "018dafb5902da7a14478ffd0b9b17082",
+  "dsl": [
+    "TOTAL SHOW"
+  ],
+  "rowsSHA256": "2045a0fd1392226b600b7f915737477061aaa7b7ad2b8dc0a0af477ebbdcdf7d",
+  "ms": 16045.75,
+  "usage": {
+    "samples": 15,
+    "MiB_max": 451.98,
+    "MiB_mean": 447.49,
+    "cpu_one_core_pct": 174.8,
+    "scope": "desktop container only, sampled every second"
+  },
+  "verified": true
+}

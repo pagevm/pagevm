@@ -1,0 +1,105 @@
+test_cli_exclusive_create (test_portable.PortableTests.test_cli_exclusive_create) ... ok
+test_cli_inspect_only_metadata (test_portable.PortableTests.test_cli_inspect_only_metadata) ... ok
+test_default_name (test_portable.PortableTests.test_default_name) ... ok
+test_exact_schema (test_portable.PortableTests.test_exact_schema) ... ok
+test_limits (test_portable.PortableTests.test_limits) ... ok
+test_nonregular_and_parent_link (test_portable.PortableTests.test_nonregular_and_parent_link) ... ok
+test_reject_invalid_wire (test_portable.PortableTests.test_reject_invalid_wire) ... ok
+test_roundtrip (test_portable.PortableTests.test_roundtrip) ... ok
+test_traversal (test_portable.PortableTests.test_traversal) ... ok
+test_types_and_bom (test_portable.PortableTests.test_types_and_bom) ... ok
+test_unsupported (test_portable.PortableTests.test_unsupported) ... ok
+test_url_no_lookup (test_portable.PortableTests.test_url_no_lookup) ... ok
+test_url_rules (test_portable.PortableTests.test_url_rules) ... ok
+test_all_excludes_local_daemon_reports_failure_without_response_body (test_connectors.OfflineConnectorTests.test_all_excludes_local_daemon_reports_failure_without_response_body) ... ok
+test_endpoint_pin_redirect_size_domain_and_mime (test_connectors.OfflineConnectorTests.test_endpoint_pin_redirect_size_domain_and_mime) ... ok
+test_get_metadata_no_key_no_extra_data (test_connectors.OfflineConnectorTests.test_get_metadata_no_key_no_extra_data) ... ok
+test_listing_and_local_parser_need_no_network (test_connectors.OfflineConnectorTests.test_listing_and_local_parser_need_no_network) ... ok
+test_mismatched_host_contract_versions (test_connectors.OfflineConnectorTests.test_mismatched_host_contract_versions) ... ok
+test_rejects_malformed_and_tool_responses (test_connectors.OfflineConnectorTests.test_rejects_malformed_and_tool_responses) ... ok
+test_rejects_unexpected_issuer (test_connectors.OfflineConnectorTests.test_rejects_unexpected_issuer) ... ok
+test_remote_requires_explicit_model_and_filters_suspicious_prompts (test_connectors.OfflineConnectorTests.test_remote_requires_explicit_model_and_filters_suspicious_prompts) ... ok
+test_remote_single_post_returns_only_inspectable_plan (test_connectors.OfflineConnectorTests.test_remote_single_post_returns_only_inspectable_plan) ... ok
+test_strict_schema (test_connectors.OfflineConnectorTests.test_strict_schema) ... ok
+test_tellmesh_reports_only_known_side_effect_free_queries (test_connectors.OfflineConnectorTests.test_tellmesh_reports_only_known_side_effect_free_queries) ... ok
+test_altered_archive (test_compact.CompactTests.test_altered_archive) ... ok
+test_bad_zip_cli (test_compact.CompactTests.test_bad_zip_cli) ... ok
+test_budget (test_compact.CompactTests.test_budget) ... ok
+test_collision (test_compact.CompactTests.test_collision) ... ok
+test_no_links_and_no_elevated_modes (test_compact.CompactTests.test_no_links_and_no_elevated_modes) ... ok
+test_path_rules (test_compact.CompactTests.test_path_rules) ... ok
+test_refuse_overwrite (test_compact.CompactTests.test_refuse_overwrite) ... ok
+test_roundtrip (test_compact.CompactTests.test_roundtrip) ... ok
+test_bad_rows (runner.test_executor.Flows.test_bad_rows) ... ok
+test_concurrent (runner.test_executor.Flows.test_concurrent) ... ok
+test_interrupted_desktop (runner.test_executor.Flows.test_interrupted_desktop) ... ok
+test_local_gate (runner.test_executor.Flows.test_local_gate) ... ok
+test_missing_outputs (runner.test_executor.Flows.test_missing_outputs) ... ok
+test_no_public_route (runner.test_executor.Flows.test_no_public_route) ... ok
+test_non_desktop (runner.test_executor.Flows.test_non_desktop) ... ok
+test_ocr_disagreement (runner.test_executor.Flows.test_ocr_disagreement) ... ok
+test_parse (runner.test_executor.Flows.test_parse) ... ok
+test_partial_office (runner.test_executor.Flows.test_partial_office) ... ok
+test_plans (runner.test_executor.Flows.test_plans) ... ok
+test_voice_cancel (runner.test_executor.Flows.test_voice_cancel) ... ok
+test_damaged_wav (runner.test_voice.VoiceTests.test_damaged_wav) ... ok
+test_limit_negative_or_command_text (runner.test_voice.VoiceTests.test_limit_negative_or_command_text) ... ok
+test_real_asr (runner.test_voice.VoiceTests.test_real_asr) ... ok
+test_real_wav_no_overwrite (runner.test_voice.VoiceTests.test_real_wav_no_overwrite) ... ok
+test_silence_rejected_before_decoder (runner.test_voice.VoiceTests.test_silence_rejected_before_decoder) ... ok
+test_too_long (runner.test_voice.VoiceTests.test_too_long) ... ok
+test_bad_rows (runner.test_office_uno.Contract.test_bad_rows) ... ok
+test_existing_file_survives (runner.test_office_uno.Contract.test_existing_file_survives) ... ok
+test_failed_worker_creates_no_documents (runner.test_office_uno.Contract.test_failed_worker_creates_no_documents) ... ok
+test_missing_python (runner.test_office_uno.Contract.test_missing_python) ... ok
+test_reject_unsafe_timeout (runner.test_office_uno.Contract.test_reject_unsafe_timeout) ... ok
+test_sum_mismatch (runner.test_office_uno.Contract.test_sum_mismatch) ... ok
+test_ambiguous_scan_rejected (runner.test_web_ocr.Contract.test_ambiguous_scan_rejected) ... ok
+test_exact_cents (runner.test_web_ocr.Contract.test_exact_cents) ... ok
+test_input_validation (runner.test_web_ocr.Contract.test_input_validation) ... ok
+test_no_overwrite (runner.test_web_ocr.Contract.test_no_overwrite) ... ok
+test_subprocess_rejects_malformed_result (runner.test_web_ocr.Contract.test_subprocess_rejects_malformed_result) ... ok
+test_control_codes_and_invalid_inputs (runner.test_tui.Terminal.test_control_codes_and_invalid_inputs) ... ok
+test_examples_are_data_only (runner.test_tui.Terminal.test_examples_are_data_only) ... ok
+test_existing_trace (runner.test_tui.Terminal.test_existing_trace) ... ok
+test_maximum_and_order (runner.test_tui.Terminal.test_maximum_and_order) ... ok
+test_refuses_non_terminal (runner.test_tui.Terminal.test_refuses_non_terminal) ... ok
+test_roundtrip (runner.test_tui.Terminal.test_roundtrip) ... ok
+test_timeout_and_cleanup (runner.test_tui.Terminal.test_timeout_and_cleanup) ... ok
+test_wrong_expected_closes_child (runner.test_tui.Terminal.test_wrong_expected_closes_child) ... ok
+
+----------------------------------------------------------------------
+Ran 69 tests in 1.556s
+
+OK
+test_empty (test_isolation.Probe.test_empty) ... ok
+test_missing_namespace (test_isolation.Probe.test_missing_namespace) ... ok
+test_missing_renderer_filter (test_isolation.Probe.test_missing_renderer_filter) ... ok
+test_refuse_privileged_uid (test_isolation.Probe.test_refuse_privileged_uid) ... ok
+test_stricter_and_nested (test_isolation.Probe.test_stricter_and_nested) ... ok
+test_title_and_parent_chain (test_isolation.Probe.test_title_and_parent_chain) ... ok
+test_unprotected_browser (test_isolation.Probe.test_unprotected_browser) ... ok
+test_browser_connect (test_netproxy.Routing.test_browser_connect) ... ok
+test_deny_inconsistent_or_unsupported_requests (test_netproxy.Routing.test_deny_inconsistent_or_unsupported_requests) ... ok
+test_deny_local_numeric_and_invalid_hosts (test_netproxy.Routing.test_deny_local_numeric_and_invalid_hosts) ... ok
+test_local_target_rejected_before_parent_connection (test_netproxy.Routing.test_local_target_rejected_before_parent_connection) ... ok
+test_parent_denial_does_not_fall_back_to_direct (test_netproxy.Routing.test_parent_denial_does_not_fall_back_to_direct) ... ok
+test_pin_numeric_address (test_netproxy.Routing.test_pin_numeric_address) ... ok
+test_reject_entire_mixed_answer (test_netproxy.Routing.test_reject_entire_mixed_answer) ... ok
+test_reject_plaintext_inside_tunnel (test_netproxy.Routing.test_reject_plaintext_inside_tunnel) ... ok
+test_relay_tls_prefix_with_no_header_forwarding (test_netproxy.Routing.test_relay_tls_prefix_with_no_header_forwarding) ... ok
+test_upstream_rejects_credentials_and_bad_configuration (test_netproxy.Routing.test_upstream_rejects_credentials_and_bad_configuration) ... ok
+test_browser_only (test_desktop.Features.test_browser_only) ... ok
+test_restore_and_offline (test_desktop.Features.test_restore_and_offline) ... ok
+test_service_separation (test_desktop.Features.test_service_separation) ... ok
+test_shell_guard_arguments (test_desktop.Features.test_shell_guard_arguments) ... ok
+test_writer_and_calc_paths (test_desktop.Features.test_writer_and_calc_paths) ... ok
+test_embedded_http (test_desktop.LocalBridge.test_embedded_http) ... ok
+test_outer_http_assets (test_desktop.LocalBridge.test_outer_http_assets) ... ok
+test_rfb_on_websocket (test_desktop.LocalBridge.test_rfb_on_websocket) ... ok
+test_websocket_refusals (test_desktop.LocalBridge.test_websocket_refusals) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.129s
+
+OK

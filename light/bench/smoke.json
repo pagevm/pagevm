@@ -1,0 +1,37 @@
+{
+  "os": "Linux",
+  "arch": "x86_64",
+  "browser": "Chromium headless",
+  "checks": [
+    "file_offline_sheet",
+    "viewport_390_sheet",
+    "file_demo",
+    "viewport_390_notes",
+    "file_note_reload",
+    "bridge_started",
+    "no_token_403",
+    "unsupported_op_400",
+    "no_viewer_409",
+    "cli_connected",
+    "cli_demo",
+    "cli_timer",
+    "csv_450",
+    "cli_shell_sum",
+    "cli_html_waits_for_launch",
+    "html_sandbox",
+    "html_roundtrip_10pct",
+    "html_roundtrip_20pct",
+    "viewport_390_html",
+    "bridge_data_reload",
+    "bridge_timer_reload",
+    "no_uncaught_page_errors"
+  ],
+  "widths": {
+    "sheet": 390,
+    "notes": 390,
+    "html": 390
+  },
+  "version": "158.0.8127.0",
+  "ok": true,
+  "passed": 22
+}

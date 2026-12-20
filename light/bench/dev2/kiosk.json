@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "browser": "158.0.8127.0",
+  "method": "Local internal PageVM HTTP UI, Playwright clicks, full task, temporary home. No Docker or RFB. Archive verified.",
+  "source": "kiosk",
+  "steps": [
+    "voice",
+    "pty",
+    "web",
+    "uno",
+    "tts"
+  ],
+  "ms": 2796.56,
+  "amountCents": 45000,
+  "pageErrors": []
+}

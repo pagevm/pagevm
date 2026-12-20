@@ -1,0 +1,77 @@
+{
+  "description": "Audyt statyczny reguł Performance v1 wykonany narzędziem referencyjnym. Nie stanowi pomiaru czasu ani potwierdzenia pełnej zgodności performance.plan/v1.",
+  "version": "2026-12-20",
+  "tool": "https://github.com/wellmanifest/performance",
+  "revision": "e11c2adf34c8b28d9f9f45e304796d21b2380e54",
+  "runtime": "CPython 3.12.16",
+  "source_digest_method": "SHA-256 z uporządkowanych według nazwy wierszy <sha256>  <ścieżka względem źródła> LF.",
+  "coverage": "Wybrane źródła UTF-8 z rozszerzeniem py, js, mjs, cjs, ts, rs, yaml lub yml. Pominięto ukryte katalogi, dowiązania oraz katalogi vendor, node_modules, __pycache__, venv, build, target, site-packages, dist i _bundled. HTML, CSS, PHP, Dockerfile i skrypty powłoki nie są analizowane przez te reguły.",
+  "limits": {
+    "source_files_max": 1500,
+    "source_bytes_each_max": 1048576,
+    "read_bytes_max": 16777216,
+    "entries_max": 4500,
+    "runtime_per_call_s": 20
+  },
+  "scans": [
+    {
+      "scope": "pagevm/desktop/tiger",
+      "command": "python3 -I -B src/performance.py audit-repository desktop/tiger --max-files 1500 --max-bytes 1048576 --include-tests",
+      "source_files": 28,
+      "source_bytes": 321825,
+      "source_sha256": "3ae8227754143182fae5c0a81b4b90b63e404fc9649bcc315e047e8d74c7b6ab",
+      "exit": 1,
+      "ok": false,
+      "findings": [
+        {
+          "code": "PERF-AUDIT-SUBPROC-001",
+          "line": 65,
+          "path": "test_profile.py"
+        }
+      ],
+      "review": "test_profile.py sprawdza składnię dokładnie dwóch skryptów poleceniem sh -n. Limit dwóch wywołań jest jawny w kodzie testu i nie dotyczy ścieżki startu usługi."
+    },
+    {
+      "scope": "pagevm/light",
+      "command": "python3 -I -B src/performance.py audit-repository light --max-files 1500 --max-bytes 1048576 --include-tests",
+      "source_files": 34,
+      "source_bytes": 386572,
+      "source_sha256": "4cfee11526b0eeaca1db927313fac66ed97f42d6542e32f79240c3a69b27f708",
+      "exit": 1,
+      "ok": false,
+      "findings": [
+        {
+          "code": "PERF-AUDIT-SUBPROC-001",
+          "line": 25,
+          "path": "bench/office.py"
+        },
+        {
+          "code": "PERF-AUDIT-SUBPROC-001",
+          "line": 77,
+          "path": "desktop/test_desktop.py"
+        },
+        {
+          "code": "PERF-AUDIT-SUBPROC-001",
+          "line": 157,
+          "path": "test_compact.py"
+        }
+      ],
+      "review": "Trzy alerty PERF-AUDIT-SUBPROC-001 dotyczą uruchamiania podprocesów w ograniczonych pętlach testowych. W bench/office.py pdftotext uruchamia się tylko dla PDF, raz na trzy badane formaty. Test test_shell_guard_arguments sprawdza pięć zestawów argumentów skryptu. Pomiar kompresji uruchamia osobno compact i restore w każdej próbie, więc uwzględnia koszt uruchomienia interpretera. Pętle te nie uczestniczą w zwykłym starcie usługi.",
+      "included_examples": [
+        "ui/app.js",
+        "ui/engine.js",
+        "report.py",
+        "bench/office.py",
+        "bench/verify_ui.py"
+      ],
+      "limits_note": "Analiza statyczna obejmuje kod testu smoke w bench/verify_ui.py. Wynik bench/smoke.json, HTML i CSS są poza zakresem. Audyt nie wykonuje testów ani nie weryfikuje renderowania interfejsu."
+    }
+  ],
+  "tool_blob_ids": {
+    "src/performance.py": "f58631ffbbe2d5dfaeb4e21245cf5045405a3d29",
+    "src/performance_plan.py": "dda051e41f34f4ff5d2190a31851cc71ceba7ac5",
+    "src/performance_ast.py": "c58aa7458dd8a1e62f44afb0c0c47359958a975a"
+  },
+  "command_context": "Polecenia dotyczą bieżącego katalogu roboczego z plikami narzędzia w src oraz z migawkami desktop/tiger i light. Bez instalacji i uruchamiania audytowanych plików.",
+  "scope_warning": "Migawki obejmują różne funkcje. Liczba alertów nie jest miarą przyspieszenia ani bezpieczeństwa."
+}

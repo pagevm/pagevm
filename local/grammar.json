@@ -1,0 +1,51 @@
+{
+  "phrases": {
+    "komputer zapisz arkusz i przygotuj dokument koniec": "Zapisz arkusz ODS, potem utwórz dokument PDF",
+    "komputer policz sumę i sprawdź ekran koniec": "Podlicz kwoty, potem sprawdź sumę przez OCR",
+    "komputer przygotuj dokument i tabelę dla biura koniec": "Przygotuj notatkę w formacie DOCX, następnie zapisz tabelę jako XLSX",
+    "komputer policz sumę koniec": "Podlicz kwoty"
+  },
+  "dsl": {
+    "komputer zapisz arkusz i przygotuj dokument koniec": [
+      "CALC ODS",
+      "WRITER PDF"
+    ],
+    "komputer policz sumę i sprawdź ekran koniec": [
+      "TOTAL SHOW",
+      "AUDIT OCR"
+    ],
+    "komputer przygotuj dokument i tabelę dla biura koniec": [
+      "WRITER DOCX",
+      "CALC XLSX"
+    ],
+    "komputer policz sumę koniec": [
+      "TOTAL SHOW"
+    ]
+  },
+  "reject": [
+    "nie",
+    "nigdy",
+    "anuluj",
+    "stop",
+    "bez",
+    "usuń",
+    "wyślij",
+    "przelej",
+    "zatrzymaj",
+    "hasło",
+    "nie wykonuj",
+    "komputer nie zapisz arkusz i przygotuj dokument koniec",
+    "komputer nie policz sumę i sprawdź ekran koniec",
+    "komputer nie przygotuj dokument i tabelę dla biura koniec",
+    "komputer nie policz sumę koniec",
+    "nie komputer zapisz arkusz i przygotuj dokument koniec",
+    "nie komputer policz sumę i sprawdź ekran koniec",
+    "nie komputer przygotuj dokument i tabelę dla biura koniec",
+    "nie komputer policz sumę koniec",
+    "anuluj komputer zapisz arkusz i przygotuj dokument koniec",
+    "anuluj komputer policz sumę i sprawdź ekran koniec",
+    "anuluj komputer przygotuj dokument i tabelę dla biura koniec",
+    "anuluj komputer policz sumę koniec",
+    "komputer anuluj zadanie koniec"
+  ]
+}

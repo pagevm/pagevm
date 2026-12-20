@@ -1,0 +1,101 @@
+{
+  "schema": "pagevm.task/1",
+  "job": "pagevm-20261220-142203-84aa2e7d",
+  "status": "ok",
+  "stage": "done",
+  "count": 2,
+  "amountCents": 9032,
+  "finished": [
+    "pty",
+    "uno",
+    "tts"
+  ],
+  "steps": {
+    "pty": {
+      "ms": 8662.09,
+      "result": {
+        "ok": true,
+        "total": 9032,
+        "amountCents": 9032,
+        "rows": 2,
+        "tty": true,
+        "actions": [
+          "1",
+          "2",
+          "q"
+        ],
+        "trace": "terminal.txt",
+        "elapsed_ms": 8660.203
+      }
+    },
+    "uno": {
+      "ms": 80888.92,
+      "result": {
+        "ok": true,
+        "engine": "LibreOffice UNO",
+        "amountCents": 9032,
+        "formula": "=SUM(B2:B3)",
+        "calcReadBack": true,
+        "writerReadBack": true,
+        "pdfHeader": true,
+        "visibleRequested": true,
+        "rows": 2,
+        "transport": "pipe",
+        "files": [
+          "ledger.ods",
+          "report.odt",
+          "report.pdf"
+        ],
+        "elapsedMs": 80831.9
+      }
+    },
+    "tts": {
+      "ms": 497.99,
+      "result": {
+        "engine": "espeak-ng",
+        "lang": "pl",
+        "file": "result.wav",
+        "sample_rate": 22050,
+        "frames": 115627,
+        "seconds": 5.244,
+        "peak": 32567,
+        "bytes": 231298,
+        "sha256": "1393b2bc3bce05acf595cd8458d480ca8dbac72a0ff89469bf2a9eb0ae8a6b9f"
+      }
+    }
+  },
+  "files": {
+    "terminal.txt": {
+      "bytes": 258,
+      "sha256": "5848f8e32b07dd0aabd1c62b2c2f54df6097613d958e2cb77c146492767639a0"
+    },
+    "ledger.ods": {
+      "bytes": 10514,
+      "sha256": "80c3ea6de4fff2e26b5cdda7f0643f52c25fd5b761693f3457c743570e7970a9"
+    },
+    "report.odt": {
+      "bytes": 11167,
+      "sha256": "46c55ccc7a22b310df8c29b3e10e88015b3ba4fa85ff55eed527b21647c59aa4"
+    },
+    "report.pdf": {
+      "bytes": 18360,
+      "sha256": "68b67fc2a66c5b0e8a763dfb0a082ed00c2087b9a6a81772ab83effcd22a982d"
+    },
+    "result.wav": {
+      "bytes": 231298,
+      "sha256": "1393b2bc3bce05acf595cd8458d480ca8dbac72a0ff89469bf2a9eb0ae8a6b9f"
+    }
+  },
+  "engine": "local",
+  "currency": "PLN",
+  "workflow": "documents",
+  "source": "csv",
+  "ms": 90642.99,
+  "usage": {
+    "samples": 83,
+    "MiB_max": 641.09,
+    "MiB_mean": 560.51,
+    "cpu_one_core_pct": 145.92,
+    "scope": "desktop container only, sampled every second"
+  }
+}

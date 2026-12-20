@@ -1,0 +1,229 @@
+{
+  "name": "GET / · PageVM Light",
+  "platform": "Linux x86_64",
+  "python": "3.12.16",
+  "version": "0.17.0-dev.1",
+  "pairs": 12,
+  "requests_per_batch": 25,
+  "warmup": "ABBA × 4 GET na blok, po 8 na wariant",
+  "A": "Testowy wariant składający stronę przez server.page() dla każdego GET.",
+  "B": "Bieżący wariant Light składający tę samą stronę raz przy starcie usługi.",
+  "measurement": "Wspólny lokalny serwer i port. Nowe połączenie na żądanie. Kolejność par AB, BA na zmianę. Zegar procesora obejmuje klienta, serwer i weryfikację SHA-256. Próby są sekwencyjne.",
+  "scope": "12 par służy do obserwacji zmienności na współdzielonym komputerze. Kwartyle dotyczą średnich z bloków. Pomiar wyklucza start procesu, renderowanie, maszynę wirtualną i historyczne wersje aplikacji.",
+  "limits": {
+    "min_gain_pct": 5,
+    "min_pairs_won": 9,
+    "max_median_cpu_increase_pct": 15,
+    "max_batch_mean_ms": 25,
+    "allowed_errors": 0,
+    "max_total_s": 60,
+    "request_timeout_s": 3,
+    "max_inflight": 1,
+    "max_body_bytes": 4194304
+  },
+  "attempts": 616,
+  "completed": 616,
+  "errors": 0,
+  "samples": [
+    {
+      "order": "AB",
+      "A": {
+        "wall_ns": 23554423,
+        "cpu_ns": 19486442
+      },
+      "B": {
+        "wall_ns": 23771262,
+        "cpu_ns": 13185886
+      }
+    },
+    {
+      "order": "BA",
+      "B": {
+        "wall_ns": 18278378,
+        "cpu_ns": 9639289
+      },
+      "A": {
+        "wall_ns": 19805482,
+        "cpu_ns": 15566706
+      }
+    },
+    {
+      "order": "AB",
+      "A": {
+        "wall_ns": 57137674,
+        "cpu_ns": 23394450
+      },
+      "B": {
+        "wall_ns": 28460292,
+        "cpu_ns": 13197005
+      }
+    },
+    {
+      "order": "BA",
+      "B": {
+        "wall_ns": 16975348,
+        "cpu_ns": 9318313
+      },
+      "A": {
+        "wall_ns": 23835522,
+        "cpu_ns": 15366421
+      }
+    },
+    {
+      "order": "AB",
+      "A": {
+        "wall_ns": 58759697,
+        "cpu_ns": 26278660
+      },
+      "B": {
+        "wall_ns": 23814477,
+        "cpu_ns": 12629148
+      }
+    },
+    {
+      "order": "BA",
+      "B": {
+        "wall_ns": 24513842,
+        "cpu_ns": 15652810
+      },
+      "A": {
+        "wall_ns": 47322550,
+        "cpu_ns": 25109045
+      }
+    },
+    {
+      "order": "AB",
+      "A": {
+        "wall_ns": 66980937,
+        "cpu_ns": 27748471
+      },
+      "B": {
+        "wall_ns": 22451191,
+        "cpu_ns": 9934093
+      }
+    },
+    {
+      "order": "BA",
+      "B": {
+        "wall_ns": 27924520,
+        "cpu_ns": 14954565
+      },
+      "A": {
+        "wall_ns": 35563030,
+        "cpu_ns": 22722298
+      }
+    },
+    {
+      "order": "AB",
+      "A": {
+        "wall_ns": 28423066,
+        "cpu_ns": 22619970
+      },
+      "B": {
+        "wall_ns": 23013684,
+        "cpu_ns": 13564669
+      }
+    },
+    {
+      "order": "BA",
+      "B": {
+        "wall_ns": 19473948,
+        "cpu_ns": 12888303
+      },
+      "A": {
+        "wall_ns": 27739571,
+        "cpu_ns": 20685880
+      }
+    },
+    {
+      "order": "AB",
+      "A": {
+        "wall_ns": 33698792,
+        "cpu_ns": 19176226
+      },
+      "B": {
+        "wall_ns": 20917778,
+        "cpu_ns": 10909403
+      }
+    },
+    {
+      "order": "BA",
+      "B": {
+        "wall_ns": 14998050,
+        "cpu_ns": 11093884
+      },
+      "A": {
+        "wall_ns": 23881873,
+        "cpu_ns": 20046334
+      }
+    }
+  ],
+  "complete": true,
+  "sources_sha256": {
+    "server.py": "73b4487ef2065703b593a142721cd7cec71043d275864b04b6231b820444f06b",
+    "portable.py": "47aa66403c4236013ab560528381f41282d15e7c1a23327e53898d016ee4aeba",
+    "ui/index.html": "3485d46abeb38aa3d63381365c60c52a25c56644e6c72825c5e56fff44c7675c",
+    "ui/style.css": "eb2ae3267c072e941d721613dd259bb03085d513989f3714f3125e678a8d5348",
+    "ui/engine.js": "860e00fe3d1f4389d3bbc48fe18cf2c08e768ab0fca0aea0152555449aae8e43",
+    "ui/app.js": "4a0f00b70869757a2912484075be1825b520a42b2eafc18d4fbd85b00d64d6db"
+  },
+  "prepare_B_ns": 277855,
+  "body_sha256": "dae64dfb6f86af1dcc38c0c55194a4e3d2db339e0d61298df2e9ce799e9c2243",
+  "bytes": 42201,
+  "compared_headers": [
+    "Content-Type",
+    "Content-Length",
+    "Content-Security-Policy",
+    "X-Frame-Options",
+    "Cache-Control",
+    "X-Content-Type-Options",
+    "Cross-Origin-Resource-Policy",
+    "Referrer-Policy"
+  ],
+  "headers_sha256": "08b39d72d571cb404306ded8af139014b9cb681f8e906b2208523b723f35d1df",
+  "summary": {
+    "wall_ms_per_request": {
+      "A": {
+        "min": 0.79222,
+        "q1": 0.95481,
+        "median": 1.24244,
+        "q3": 1.99105,
+        "max": 2.67924
+      },
+      "B": {
+        "min": 0.59992,
+        "q1": 0.767,
+        "median": 0.9093,
+        "q3": 0.95957,
+        "max": 1.13841
+      }
+    },
+    "cpu_ms_per_request": {
+      "A": {
+        "min": 0.61466,
+        "q1": 0.77636,
+        "median": 0.86612,
+        "q3": 0.95292,
+        "max": 1.10994
+      },
+      "B": {
+        "min": 0.37273,
+        "q1": 0.42662,
+        "median": 0.51035,
+        "q3": 0.53156,
+        "max": 0.62611
+      }
+    },
+    "paired_wall_reduction_pct": {
+      "min": -0.92059,
+      "q1": 20.86701,
+      "median": 33.49812,
+      "q3": 48.69629,
+      "max": 66.48122
+    },
+    "faster_pairs_B": 11,
+    "median_process_cpu_change_pct": -41.076,
+    "result": "budget_met"
+  },
+  "total_seconds": 0.745
+}

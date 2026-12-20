@@ -1,0 +1,113 @@
+{
+  "mode": "Host kiosk + native Vosk + Chromium. No VM.",
+  "samples": [
+    {
+      "ui_ms": 3083.2,
+      "plan_ms": 1.9,
+      "execution_ms": 1110.94,
+      "workflow": "documents",
+      "source": "voice",
+      "remaining": 3,
+      "speech": {
+        "transcript": "komputer zapisz arkusz i przygotuj dokument koniec",
+        "command": "Zapisz arkusz ODS, potem utwórz dokument PDF",
+        "dsl": [
+          "CALC ODS",
+          "WRITER PDF"
+        ],
+        "backend": "vosk-native-pl",
+        "ms": 1681.9,
+        "minConfidence": 1,
+        "seconds": 4.159375
+      },
+      "dsl": [
+        "CALC ODS",
+        "WRITER PDF"
+      ],
+      "verified": true
+    },
+    {
+      "ui_ms": 4095.4,
+      "plan_ms": 9.7,
+      "execution_ms": 1466.57,
+      "workflow": "audit",
+      "source": "voice",
+      "remaining": 2,
+      "speech": {
+        "transcript": "komputer policz sumę i sprawdź ekran koniec",
+        "command": "Podlicz kwoty, potem sprawdź sumę przez OCR",
+        "dsl": [
+          "TOTAL SHOW",
+          "AUDIT OCR"
+        ],
+        "backend": "vosk-native-pl",
+        "ms": 1390.5,
+        "minConfidence": 1,
+        "seconds": 3.7453125
+      },
+      "dsl": [
+        "TOTAL SHOW",
+        "AUDIT OCR"
+      ],
+      "verified": true
+    },
+    {
+      "ui_ms": 2177.1,
+      "plan_ms": 1.5,
+      "execution_ms": 61.24,
+      "workflow": "total",
+      "source": "voice",
+      "remaining": 1,
+      "speech": {
+        "transcript": "komputer policz sumę koniec",
+        "command": "Podlicz kwoty",
+        "dsl": [
+          "TOTAL SHOW"
+        ],
+        "backend": "vosk-native-pl",
+        "ms": 818.5,
+        "minConfidence": 1,
+        "seconds": 2.479375
+      },
+      "dsl": [
+        "TOTAL SHOW"
+      ],
+      "verified": true
+    },
+    {
+      "ui_ms": 3998.1,
+      "plan_ms": 1.7,
+      "execution_ms": 2703.73,
+      "workflow": "report",
+      "source": "text",
+      "remaining": 0,
+      "speech": null,
+      "dsl": [
+        "REPORT PACK"
+      ],
+      "verified": true
+    }
+  ],
+  "refusals": [
+    {
+      "name": "office",
+      "reason": "Plan wymaga szerszych uprawnień. Nic nie uruchomiono.",
+      "ui_ms": 2012.6
+    },
+    {
+      "name": "deny",
+      "reason": "Nie rozpoznano dozwolonego polecenia.",
+      "ui_ms": 968.6
+    },
+    {
+      "name": "total",
+      "reason": "Limit zadań wyczerpany. Zakończ sesję.",
+      "ui_ms": 45.9
+    }
+  ],
+  "errors": [],
+  "browser": "158.0.8127.0",
+  "ok": true,
+  "starts": 4,
+  "manual_after_revoke": true
+}

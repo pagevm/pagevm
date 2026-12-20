@@ -1,0 +1,123 @@
+{
+  "os": "Linux x86_64",
+  "python": "3.12.16",
+  "method": "Each sample runs in a new host process with a clean output folder. Report uses bundled voice WAV. CLI time includes Python startup and task, excludes independent output verification. No warm-up removed. No Docker.",
+  "samples": [
+    {
+      "workflow": "report",
+      "amountCents": 45000,
+      "cli_ms": 3172.2,
+      "task_ms": 3043.55,
+      "phases_ms": {
+        "voice": 1141.2,
+        "pty": 33.18,
+        "web": 1076.85,
+        "uno": 779.02,
+        "tts": 7.95
+      },
+      "checked": [
+        "ledger.ods",
+        "report.odt",
+        "report.pdf",
+        "result.wav",
+        "terminal.txt",
+        "total.png"
+      ],
+      "ocr_ms": 131.15,
+      "uno": "LibreOfficeKit"
+    },
+    {
+      "workflow": "report",
+      "amountCents": 48333,
+      "cli_ms": 2688.1,
+      "task_ms": 2560.31,
+      "phases_ms": {
+        "voice": 422.9,
+        "pty": 27.38,
+        "web": 900.18,
+        "uno": 1194.58,
+        "tts": 10.4
+      },
+      "checked": [
+        "ledger.ods",
+        "report.odt",
+        "report.pdf",
+        "result.wav",
+        "terminal.txt",
+        "total.png"
+      ],
+      "ocr_ms": 64.733,
+      "uno": "LibreOfficeKit"
+    },
+    {
+      "workflow": "report",
+      "amountCents": 256303,
+      "cli_ms": 2441.2,
+      "task_ms": 2301.78,
+      "phases_ms": {
+        "voice": 525.02,
+        "pty": 32.86,
+        "web": 804.09,
+        "uno": 914.28,
+        "tts": 12.71
+      },
+      "checked": [
+        "ledger.ods",
+        "report.odt",
+        "report.pdf",
+        "result.wav",
+        "terminal.txt",
+        "total.png"
+      ],
+      "ocr_ms": 87.196,
+      "uno": "LibreOfficeKit"
+    },
+    {
+      "workflow": "audit",
+      "amountCents": 14105,
+      "cli_ms": 1000.0,
+      "task_ms": 864.97,
+      "phases_ms": {
+        "pty": 26.64,
+        "web": 825.45,
+        "tts": 11.28
+      },
+      "checked": [
+        "result.wav",
+        "terminal.txt",
+        "total.png"
+      ],
+      "ocr_ms": 82.069,
+      "uno": null
+    },
+    {
+      "workflow": "documents",
+      "amountCents": 9032,
+      "cli_ms": 1373.8,
+      "task_ms": 1224.8,
+      "phases_ms": {
+        "pty": 27.61,
+        "uno": 1178.57,
+        "tts": 14.41
+      },
+      "checked": [
+        "ledger.ods",
+        "report.odt",
+        "report.pdf",
+        "result.wav",
+        "terminal.txt"
+      ],
+      "ocr_ms": null,
+      "uno": "LibreOfficeKit"
+    }
+  ],
+  "report_median_ms": 2688.1,
+  "report_phase_medians_ms": {
+    "voice": 525.02,
+    "pty": 32.86,
+    "web": 900.18,
+    "uno": 914.28,
+    "tts": 10.4
+  },
+  "ok": true
+}

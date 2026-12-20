@@ -1,0 +1,88 @@
+{
+  "ok": [
+    "inclusive amount and count",
+    "serialized",
+    "multiple steps one slot"
+  ],
+  "deny": [
+    [
+      "no grant",
+      "Brak aktywnych uprawnień."
+    ],
+    [
+      "limit too high",
+      "Sprawdź zakresy w uprawnieniach."
+    ],
+    [
+      "implicit extra step",
+      "Plan wymaga szerszych uprawnień. Nic nie uruchomiono."
+    ],
+    [
+      "no microphone access",
+      "Głos wymaga odrębnego uprawnienia."
+    ],
+    [
+      "unsupported action",
+      "Polecenie poza zakresem. Zmień treść i sprawdź plan."
+    ],
+    [
+      "too many actions",
+      "Powtórzony krok. Podaj różne operacje."
+    ],
+    [
+      "wrong engine",
+      "Chromium · OCR wymaga pulpitu Docker z --auto."
+    ],
+    [
+      "invalid amount",
+      "Nieprawidłowa etykieta lub liczba groszy."
+    ],
+    [
+      "formula as label",
+      "Nieprawidłowa etykieta lub liczba groszy."
+    ],
+    [
+      "over amount",
+      "Przekroczono limit kwoty."
+    ],
+    [
+      "over rows",
+      "Przekroczono limit wierszy."
+    ],
+    [
+      "mutate rows same total",
+      "Dane lub plan zmieniły się. Przelicz plan."
+    ],
+    [
+      "concurrent call",
+      "Inne zadanie jest w toku."
+    ],
+    [
+      "exhausted",
+      "Limit zadań wyczerpany. Zakończ sesję."
+    ],
+    [
+      "after revoke",
+      "Brak aktywnych uprawnień."
+    ],
+    [
+      "wall clock expiration",
+      "Uprawnienia wygasły. Ustaw nową sesję."
+    ],
+    [
+      "monotonic expiration",
+      "Uprawnienia wygasły. Ustaw nową sesję."
+    ],
+    [
+      "voice/plan mismatch",
+      "Rozpoznana fraza i wynik ONNX są różne."
+    ],
+    [
+      "revoked during recognition",
+      "Brak aktywnych uprawnień."
+    ]
+  ],
+  "starts": 3,
+  "browser": "158.0.8127.0",
+  "scope": "real ONNX + client policy, executor counter, synthetic recognizer responses"
+}

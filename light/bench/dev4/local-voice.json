@@ -1,0 +1,570 @@
+{
+  "mode": "Local, persistent profile, PHP stopped, Chromium restarted offline",
+  "simulated_mic": true,
+  "samples": [
+    {
+      "test": "demo_office",
+      "ui_ms": 4649.6,
+      "proof": {
+        "schema": "pagevm.dsl/1",
+        "engine": "local",
+        "dsl": [
+          "CALC ODS",
+          "WRITER PDF"
+        ],
+        "workflow": null,
+        "rowsSHA256": "4f660986a07587ea5b2ac46777495ffc9b06d9937272bcd4fa615b97812b0144",
+        "count": 3,
+        "amountCents": 45000,
+        "description": "Calc · ODS → Writer · PDF",
+        "effects": "Lokalne pliki do pobrania. Edytor pozostanie bez zmian.",
+        "model": "PageVM-DSL-RNN-1",
+        "modelSHA256": "4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee",
+        "results": [
+          {
+            "code": "CALC ODS",
+            "scores": [
+              1,
+              0.99996,
+              0.99996
+            ],
+            "coverage": 1,
+            "modelMs": 0.63
+          },
+          {
+            "code": "WRITER PDF",
+            "scores": [
+              0.99998,
+              0.99991,
+              0.99996
+            ],
+            "coverage": 1,
+            "modelMs": 0.2
+          }
+        ],
+        "cold": false,
+        "initMs": 0,
+        "planningMs": 6.51,
+        "autonomy": {
+          "source": "voice",
+          "requestId": "47abd7ac9d44fefee708fb8db6d2a37f",
+          "speech": {
+            "transcript": "komputer zapisz arkusz i przygotuj dokument koniec",
+            "backend": "vosk-wasm-pl",
+            "minConfidence": 1,
+            "command": "Zapisz arkusz ODS, potem utwórz dokument PDF",
+            "dsl": [
+              "CALC ODS",
+              "WRITER PDF"
+            ],
+            "seconds": 4.159375,
+            "ms": 3297.3
+          },
+          "remaining": 4,
+          "expiresAt": 1797787494825,
+          "effects": [
+            "CALC ODS",
+            "WRITER PDF"
+          ],
+          "policy": {
+            "ops": [
+              "TOTAL SHOW",
+              "CALC ODS",
+              "WRITER ODT",
+              "WRITER PDF",
+              "WRITER DOCX",
+              "CALC XLSX",
+              "CALC PDF"
+            ],
+            "maxRows": 3,
+            "maxCents": 50000,
+            "maxRuns": 5,
+            "ttlSec": 1800,
+            "voice": true
+          }
+        },
+        "verified": true,
+        "completed": [
+          {
+            "step": "CALC ODS",
+            "name": "PageVM-calc.ods",
+            "bytes": 11971,
+            "sha256": "d08bf3bbf8d004fe09c83cd1a8b248ada55fb58313e2ef0a191eeba1f86453cd",
+            "ms": 923.54,
+            "formula": "=SUM(B2:B4)",
+            "verified": true,
+            "readBack": "ods",
+            "pdfHeader": false
+          },
+          {
+            "step": "WRITER PDF",
+            "name": "PageVM-writer.pdf",
+            "bytes": 13423,
+            "sha256": "ada9d6c446bf845b63dd1083044fbe2aafaa890c01bb9f53efcdf62e47cd5587",
+            "ms": 339.75,
+            "formula": null,
+            "verified": true,
+            "readBack": "odt",
+            "pdfHeader": true
+          }
+        ],
+        "executeAndVerifyMs": 1263.5
+      },
+      "checked_files": [
+        "PageVM-calc.ods",
+        "PageVM-writer.pdf"
+      ]
+    },
+    {
+      "test": "demo_mixed",
+      "ui_ms": 2420.41,
+      "proof": {
+        "schema": "pagevm.dsl/1",
+        "engine": "local",
+        "dsl": [
+          "WRITER DOCX",
+          "CALC XLSX"
+        ],
+        "workflow": null,
+        "rowsSHA256": "b0f38de6755a7dbcaae41ed1516740c19f71259eb14ff7d9b55c876a7cf14e2c",
+        "count": 2,
+        "amountCents": 776,
+        "description": "Writer · DOCX → Calc · XLSX",
+        "effects": "Lokalne pliki do pobrania. Edytor pozostanie bez zmian.",
+        "model": "PageVM-DSL-RNN-1",
+        "modelSHA256": "4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee",
+        "results": [
+          {
+            "code": "WRITER DOCX",
+            "scores": [
+              0.99999,
+              0.99982,
+              0.99997
+            ],
+            "coverage": 1,
+            "modelMs": 0.64
+          },
+          {
+            "code": "CALC XLSX",
+            "scores": [
+              1,
+              0.99987,
+              0.99996
+            ],
+            "coverage": 1,
+            "modelMs": 0.35
+          }
+        ],
+        "cold": false,
+        "initMs": 0,
+        "planningMs": 1.34,
+        "autonomy": {
+          "source": "voice",
+          "requestId": "acbd820171e61e7df8a5d53d8ba2c2b8",
+          "speech": {
+            "transcript": "komputer przygotuj dokument i tabelę dla biura koniec",
+            "backend": "vosk-wasm-pl",
+            "minConfidence": 1,
+            "command": "Przygotuj notatkę w formacie DOCX, następnie zapisz tabelę jako XLSX",
+            "dsl": [
+              "WRITER DOCX",
+              "CALC XLSX"
+            ],
+            "seconds": 4.3301875,
+            "ms": 1476.84
+          },
+          "remaining": 3,
+          "expiresAt": 1797787494825,
+          "effects": [
+            "WRITER DOCX",
+            "CALC XLSX"
+          ],
+          "policy": {
+            "ops": [
+              "TOTAL SHOW",
+              "CALC ODS",
+              "WRITER ODT",
+              "WRITER PDF",
+              "WRITER DOCX",
+              "CALC XLSX",
+              "CALC PDF"
+            ],
+            "maxRows": 3,
+            "maxCents": 50000,
+            "maxRuns": 5,
+            "ttlSec": 1800,
+            "voice": true
+          }
+        },
+        "verified": true,
+        "completed": [
+          {
+            "step": "WRITER DOCX",
+            "name": "PageVM-writer.docx",
+            "bytes": 5006,
+            "sha256": "7014f4cf6a03da374c5de1a1c3e8306dae45971bcfc57c5b3b5913f91daf2fe9",
+            "ms": 259.36,
+            "formula": null,
+            "verified": true,
+            "readBack": "docx",
+            "pdfHeader": false
+          },
+          {
+            "step": "CALC XLSX",
+            "name": "PageVM-calc.xlsx",
+            "bytes": 5623,
+            "sha256": "1ed83b719f87bf4ceb9cbf9999ac2d39d20337c695491762ad7474bbe7d842df",
+            "ms": 605.16,
+            "formula": "=SUM(B2:B3)",
+            "verified": true,
+            "readBack": "xlsx",
+            "pdfHeader": false
+          }
+        ],
+        "executeAndVerifyMs": 864.57
+      },
+      "checked_files": [
+        "PageVM-writer.docx",
+        "PageVM-calc.xlsx"
+      ]
+    },
+    {
+      "test": "wav_upload",
+      "ui_ms": 2245.05,
+      "proof": {
+        "schema": "pagevm.dsl/1",
+        "engine": "local",
+        "dsl": [
+          "CALC ODS",
+          "WRITER PDF"
+        ],
+        "workflow": null,
+        "rowsSHA256": "d7b91c9f1365fc7e31ad6d391586b2173e80e8f72f2f1721c59560ad26d4c3b4",
+        "count": 2,
+        "amountCents": 5011,
+        "description": "Calc · ODS → Writer · PDF",
+        "effects": "Lokalne pliki do pobrania. Edytor pozostanie bez zmian.",
+        "model": "PageVM-DSL-RNN-1",
+        "modelSHA256": "4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee",
+        "results": [
+          {
+            "code": "CALC ODS",
+            "scores": [
+              1,
+              0.99996,
+              0.99996
+            ],
+            "coverage": 1,
+            "modelMs": 0.55
+          },
+          {
+            "code": "WRITER PDF",
+            "scores": [
+              0.99998,
+              0.99991,
+              0.99996
+            ],
+            "coverage": 1,
+            "modelMs": 0.58
+          }
+        ],
+        "cold": false,
+        "initMs": 0,
+        "planningMs": 1.36,
+        "autonomy": {
+          "source": "voice",
+          "requestId": "a4a6600ba29dc9b98e7fbd9e3d8e67ab",
+          "speech": {
+            "transcript": "komputer zapisz arkusz i przygotuj dokument koniec",
+            "backend": "vosk-wasm-pl",
+            "minConfidence": 1,
+            "command": "Zapisz arkusz ODS, potem utwórz dokument PDF",
+            "dsl": [
+              "CALC ODS",
+              "WRITER PDF"
+            ],
+            "seconds": 4.159375,
+            "ms": 1447.16
+          },
+          "remaining": 2,
+          "expiresAt": 1797787494825,
+          "effects": [
+            "CALC ODS",
+            "WRITER PDF"
+          ],
+          "policy": {
+            "ops": [
+              "TOTAL SHOW",
+              "CALC ODS",
+              "WRITER ODT",
+              "WRITER PDF",
+              "WRITER DOCX",
+              "CALC XLSX",
+              "CALC PDF"
+            ],
+            "maxRows": 3,
+            "maxCents": 50000,
+            "maxRuns": 5,
+            "ttlSec": 1800,
+            "voice": true
+          }
+        },
+        "verified": true,
+        "completed": [
+          {
+            "step": "CALC ODS",
+            "name": "PageVM-calc.ods",
+            "bytes": 10958,
+            "sha256": "787a1d9fce61f9c915e009d8d834b6c549fdd2c59b0d8f19d8308323e67ba4cb",
+            "ms": 510.33,
+            "formula": "=SUM(B2:B3)",
+            "verified": true,
+            "readBack": "ods",
+            "pdfHeader": false
+          },
+          {
+            "step": "WRITER PDF",
+            "name": "PageVM-writer.pdf",
+            "bytes": 13127,
+            "sha256": "181a24f26ec192e213a9ad6f37c85669598caad65093fbd9c5db02231cec2268",
+            "ms": 268.77,
+            "formula": null,
+            "verified": true,
+            "readBack": "odt",
+            "pdfHeader": true
+          }
+        ],
+        "executeAndVerifyMs": 779.21
+      },
+      "checked_files": [
+        "PageVM-calc.ods",
+        "PageVM-writer.pdf"
+      ]
+    },
+    {
+      "test": "fake_mic",
+      "ui_ms": 8297.01,
+      "proof": {
+        "schema": "pagevm.dsl/1",
+        "engine": "local",
+        "dsl": [
+          "CALC ODS",
+          "WRITER PDF"
+        ],
+        "workflow": null,
+        "rowsSHA256": "4f660986a07587ea5b2ac46777495ffc9b06d9937272bcd4fa615b97812b0144",
+        "count": 3,
+        "amountCents": 45000,
+        "description": "Calc · ODS → Writer · PDF",
+        "effects": "Lokalne pliki do pobrania. Edytor pozostanie bez zmian.",
+        "model": "PageVM-DSL-RNN-1",
+        "modelSHA256": "4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee",
+        "results": [
+          {
+            "code": "CALC ODS",
+            "scores": [
+              1,
+              0.99996,
+              0.99996
+            ],
+            "coverage": 1,
+            "modelMs": 0.73
+          },
+          {
+            "code": "WRITER PDF",
+            "scores": [
+              0.99998,
+              0.99991,
+              0.99996
+            ],
+            "coverage": 1,
+            "modelMs": 0.21
+          }
+        ],
+        "cold": false,
+        "initMs": 0,
+        "planningMs": 1.24,
+        "autonomy": {
+          "source": "voice",
+          "requestId": "1096dc26f877f98d1c9b4cc708a0e18a",
+          "speech": {
+            "transcript": "komputer zapisz arkusz i przygotuj dokument koniec",
+            "backend": "vosk-wasm-pl",
+            "minConfidence": 1,
+            "command": "Zapisz arkusz ODS, potem utwórz dokument PDF",
+            "dsl": [
+              "CALC ODS",
+              "WRITER PDF"
+            ],
+            "seconds": 5.52,
+            "ms": 1672.74
+          },
+          "remaining": 1,
+          "expiresAt": 1797787494825,
+          "effects": [
+            "CALC ODS",
+            "WRITER PDF"
+          ],
+          "policy": {
+            "ops": [
+              "TOTAL SHOW",
+              "CALC ODS",
+              "WRITER ODT",
+              "WRITER PDF",
+              "WRITER DOCX",
+              "CALC XLSX",
+              "CALC PDF"
+            ],
+            "maxRows": 3,
+            "maxCents": 50000,
+            "maxRuns": 5,
+            "ttlSec": 1800,
+            "voice": true
+          }
+        },
+        "verified": true,
+        "completed": [
+          {
+            "step": "CALC ODS",
+            "name": "PageVM-calc.ods",
+            "bytes": 11972,
+            "sha256": "4f2f8f06c3c80d82d66fcc55da118b2f71c9ba381bcb105900f47dbb470d5448",
+            "ms": 676.53,
+            "formula": "=SUM(B2:B4)",
+            "verified": true,
+            "readBack": "ods",
+            "pdfHeader": false
+          },
+          {
+            "step": "WRITER PDF",
+            "name": "PageVM-writer.pdf",
+            "bytes": 13423,
+            "sha256": "bf82f1a8b54a0dde886d920e8e5a25984c75236f5ae360b1bdfa097ba58b28ef",
+            "ms": 298.1,
+            "formula": null,
+            "verified": true,
+            "readBack": "odt",
+            "pdfHeader": true
+          }
+        ],
+        "executeAndVerifyMs": 974.68
+      },
+      "checked_files": [
+        "PageVM-calc.ods",
+        "PageVM-writer.pdf"
+      ]
+    },
+    {
+      "test": "typed_total",
+      "ui_ms": 52.53,
+      "proof": {
+        "schema": "pagevm.dsl/1",
+        "engine": "local",
+        "dsl": [
+          "TOTAL SHOW"
+        ],
+        "workflow": null,
+        "rowsSHA256": "3e4a2651b08807958aeff3b981610c0f011f295d0fac106b3ab216948166aca0",
+        "count": 1,
+        "amountCents": 50000,
+        "description": "Podlicz kwoty",
+        "effects": "Lokalne pliki do pobrania. Edytor pozostanie bez zmian.",
+        "model": "PageVM-DSL-RNN-1",
+        "modelSHA256": "4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee",
+        "results": [
+          {
+            "code": "TOTAL SHOW",
+            "scores": [
+              1,
+              0.99987,
+              0.99971
+            ],
+            "coverage": 1,
+            "modelMs": 0.39
+          }
+        ],
+        "cold": false,
+        "initMs": 0,
+        "planningMs": 0.55,
+        "autonomy": {
+          "source": "text",
+          "requestId": "e673eacdf5d37781c989a94bef6db176",
+          "speech": null,
+          "remaining": 0,
+          "expiresAt": 1797787494825,
+          "effects": [
+            "TOTAL SHOW"
+          ],
+          "policy": {
+            "ops": [
+              "TOTAL SHOW",
+              "CALC ODS",
+              "WRITER ODT",
+              "WRITER PDF",
+              "WRITER DOCX",
+              "CALC XLSX",
+              "CALC PDF"
+            ],
+            "maxRows": 3,
+            "maxCents": 50000,
+            "maxRuns": 5,
+            "ttlSec": 1800,
+            "voice": true
+          }
+        },
+        "verified": true,
+        "completed": [
+          {
+            "step": "TOTAL SHOW",
+            "ms": 0.08,
+            "verified": true,
+            "method": "BigInt"
+          }
+        ],
+        "executeAndVerifyMs": 0.1
+      },
+      "checked_files": []
+    }
+  ],
+  "refusals": [
+    {
+      "test": "outside_file_scope",
+      "message": "Plan wymaga szerszych uprawnień. Nic nie uruchomiono.",
+      "ui_ms": 409.43
+    },
+    {
+      "test": "over_max_rows",
+      "message": "Przekroczono limit wierszy.",
+      "ui_ms": 33.14
+    },
+    {
+      "test": "over_max_amount",
+      "message": "Przekroczono limit kwoty.",
+      "ui_ms": 42.93
+    },
+    {
+      "test": "denied_voice",
+      "message": "Nie rozpoznano pełnej dozwolonej frazy.",
+      "ui_ms": 1808.93
+    },
+    {
+      "test": "over_max_runs",
+      "message": "Limit zadań wyczerpany. Zakończ sesję.",
+      "ui_ms": 46.25
+    }
+  ],
+  "external": [],
+  "errors": [],
+  "ok": true,
+  "browser": "158.0.8127.0",
+  "install_writer_ms": 8680.59,
+  "php_stopped": true,
+  "writer_ms": 6640.02,
+  "offline": true,
+  "via_service_worker": true,
+  "journal_checked": true,
+  "manual_after_revoke": true,
+  "unsaved_draft_preserved": true,
+  "reload_ms": 5300.12,
+  "manual_after_reload": true
+}
