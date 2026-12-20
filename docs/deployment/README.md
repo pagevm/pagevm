@@ -28,8 +28,14 @@
   - `HEAD https://pagevm.com/local/vendor/pl-0.22.tar.gz` → `HTTP/2 200`, `application/gzip`, `53162934` B, brak `Content-Encoding`
   - `HEAD https://pagevm.com/local/vendor/vosk.js` → `HTTP/2 200`, `5804767` B
   - `HEAD https://pagevm.com/local/route.onnx` → `HTTP/2 200`, `application/octet-stream`, `285546` B
+  - `HEAD https://www.pagevm.com/` → `HTTP/2 301`, `location: https://pagevm.com/`
+  - `HEAD https://pagevm.com/local/sw.js` → `HTTP/2 200`, `application/javascript; charset=utf-8` (`3932` B)
+  - `HEAD https://pagevm.com/local/router.mjs` → `HTTP/2 200`, `application/javascript; charset=utf-8` (`9323` B)
+  - `HEAD https://pagevm.com/local/manifest.webmanifest` → `HTTP/2 200`, `application/manifest+json` (`429` B)
   - `GET https://pagevm.com/.htaccess` → `404`
-- **Kontrola w headless Chrome (CDP):** `https://pagevm.com/local/` → tytuł `PageVM · Biuro w przeglądarce`, `window.crossOriginIsolated === true`, `SharedArrayBuffer` dostępny, `fetch('/local/vendor/ready.json')` → `200` (renderowanie UI i izolacja sprawdzone oddzielnie od pełnej instalacji ZetaOffice WASM w pamięci witryny).
+- **Kontrola w headless Chrome (CDP):**
+  - `https://pagevm.com/local/` → tytuł `PageVM · Biuro w przeglądarce`, `window.crossOriginIsolated === true`, `SharedArrayBuffer` dostępny, `fetch('/local/vendor/ready.json')` → `200` (renderowanie UI i izolacja sprawdzone oddzielnie od pełnej instalacji ZetaOffice WASM w pamięci witryny).
+  - Live test routera ONNX (`https://pagevm.com/local/notices.txt` + `./router.mjs`): model `PageVM-DSL-RNN-1` (SHA-256 `4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee`), `plan("Zapisz arkusz ODS, potem utwórz dokument PDF", [["A",30],["B",4]], "local")` → `dsl: ["CALC ODS", "WRITER PDF"]`, `amountCents: 34`, `initMs: 226.81`, `planningMs: 238.66`, `changedRowsRejected: true`.
 
 ## Rollback
 
