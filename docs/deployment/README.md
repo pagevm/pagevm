@@ -34,8 +34,20 @@
   - `HEAD https://pagevm.com/local/manifest.webmanifest` → `HTTP/2 200`, `application/manifest+json` (`429` B)
   - `GET https://pagevm.com/.htaccess` → `404`
 - **Kontrola w headless Chrome (CDP):**
-  - `https://pagevm.com/local/` → tytuł `PageVM · Biuro w przeglądarce`, `window.crossOriginIsolated === true`, `SharedArrayBuffer` dostępny, `fetch('/local/vendor/ready.json')` → `200` (renderowanie UI i izolacja sprawdzone oddzielnie od pełnej instalacji ZetaOffice WASM w pamięci witryny).
+  - `https://pagevm.com/local/` → tytuł `PageVM · Biuro w przeglądarce`, `window.crossOriginIsolated === true`, `SharedArrayBuffer` dostępny, `fetch('/local/vendor/ready.json')` → `200`.
   - Live test routera ONNX (`https://pagevm.com/local/notices.txt` + `./router.mjs`): model `PageVM-DSL-RNN-1` (SHA-256 `4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee`), `plan("Zapisz arkusz ODS, potem utwórz dokument PDF", [["A",30],["B",4]], "local")` → `dsl: ["CALC ODS", "WRITER PDF"]`, `amountCents: 34`, `initMs: 226.81`, `planningMs: 238.66`, `changedRowsRejected: true`.
+
+### Pełny test E2E online i offline w Chrome (`verify_live_e2e.py`)
+
+Zautomatyzowana weryfikacja na żywo przeciwko `https://pagevm.com/` za pomocą [verify_live_e2e.py](verify_live_e2e.py) (raport JSON: [pagevm-com-e2e.json](pagevm-com-e2e.json), przeglądarka `/usr/bin/google-chrome` `157.0.8103.78`, `storage_quota_mb`: `10240.0`, `external: []`, `errors: []`, `request_failures: []`, `install_warnings: []`):
+
+- **Instalacja online (`https://pagevm.com/` → `/local/`, `#local`):** rejestracja Service Workera, pobranie i zapis pakietu lokalnego Vosk PL + ONNX + ZetaOffice WebAssembly w pamięci witryny (`install_writer_ms`: `378920.33` ms).
+- **Restart offline (`offline=True`) tego samego profilu:** nawigacja obsłużona przez Service Worker (`via_service_worker: true`), `crossOriginIsolated && !navigator.onLine`, gotowość Writer w `10115.09` ms (`offline_writer_ms`).
+- **Autonomia głosowa offline (`#auto-demo-office`):** backend `vosk-wasm-pl` (`speech_ms`: `5312.85` ms, `ui_ms`: `8510.01` ms), transkrypcja `"komputer zapisz arkusz i przygotuj dokument koniec"`, plan `["CALC ODS", "WRITER PDF"]`, suma `450,00` (`amountCents`: `45000`, `modelSHA256`: `4fd9eea6bb8a3fb7d21cd4543a22c4c510dc0852417520de996b37a83b7550ee`), potwierdzony pobrany `PageVM-wynik.json` oraz oba wygenerowane dokumenty:
+  - `PageVM-calc.ods`: `11970` B, SHA-256 `54916f93b758f2071303a0319fd6c047c0ddf22b7c49e276c3870d7dc38e9669` (poprawny ZIP + XML `SUM()` = `45000` + wszystkie 3 wiersze).
+  - `PageVM-writer.pdf`: `13423` B, SHA-256 `61d75a74ec5a602c23028aef2994f84766d01bd45f2cecd331b8ac8fc971090e` (nagłówek `%PDF-`, `pdftotext` potwierdził `450,00` i wszystkie 3 wiersze).
+- **Odmowa fail-closed (`#auto-demo-deny`):** `status: "failed"`, komunikat `"Nie rozpoznano pełnej dozwolonej frazy."`, bez zmiany paragonu (`#assistant[data-receipt]`).
+- **Cofnięcie autonomii (`#auto-stop`):** przywrócenie ręcznego przeglądu planu (`#r-plan` / `#r-run`, `manual_after_revoke: true`).
 
 ## Rollback
 
